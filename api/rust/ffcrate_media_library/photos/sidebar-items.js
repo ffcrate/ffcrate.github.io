@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Access","Permission"],"fn":["albums","export","list","permission","request_permission","save"],"struct":["PhotoAlbum","PhotoAsset"]};

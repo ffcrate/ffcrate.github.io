@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CLOSE","DISMISS","NEXT","OPEN","PREVIOUS"],"enum":["Kind","Mode","RefreshStatus"],"struct":["Log","RefreshInfo","Report","SourceFrame","Timing","WorkerWatch"]};

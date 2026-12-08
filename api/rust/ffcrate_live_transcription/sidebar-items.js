@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Engine","Language","ModelState","Update"],"fn":["install","install_for","model","model_for","tinyasr_language","tinyasr_languages"],"struct":["Locale","Recording","TinyAsrLanguage","Transcript"]};

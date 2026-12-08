@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Delivery"],"fn":["read_license","require_windows_x64"],"mod":["localization"],"struct":["LocalLayout","Manifest"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["parse"],"struct":["Numbers","Path"],"type":["Point"]};

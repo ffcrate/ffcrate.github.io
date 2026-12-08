@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["is_fullscreen","measure_content_height","open_file","register_font","set_application_icon"],"struct":["Application","MenuBarExtra","SharedValue","Worker","WorkletContext"]};

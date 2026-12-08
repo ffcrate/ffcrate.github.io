@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Error","Loop"],"struct":["AnimatedWebP","DotLottie","FrameCache","Lottie","Marker","Palette","Playback","Rgba","WebPFrame"]};

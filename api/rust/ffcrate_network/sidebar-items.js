@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Availability","Interface"],"fn":["subscribe","unsubscribe"],"mod":["sockets","websocket"],"struct":["Endpoint","EndpointStatus","Snapshot"]};

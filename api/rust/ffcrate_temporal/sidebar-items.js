@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DateTimeError","Weekday"],"struct":["Date","DateError","DateTime","TemporalRange","TemporalRangeError","Time","TimeError"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["POLL_PLAYHEAD"],"enum":["Lesson"],"mod":["assets"],"struct":["NightSignal"]};

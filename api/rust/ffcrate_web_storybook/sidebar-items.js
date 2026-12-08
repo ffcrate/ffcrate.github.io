@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["WINDOW"],"fn":["css_hex","html","inline_html","prerendered","route_exists","valid_base","view_for"],"struct":["Storybook"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Display","HtmlNode","ParseError","ResourceKind"],"fn":["rich_clipboard"],"struct":["Document","Element","InlineMarks","RenderContext","Renderer","Resource","TextRun"]};

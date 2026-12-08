@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/foundation/shaders/src/lib.rs`."><title>lib.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-0c87338a.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="ffcrate_shaders" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.1 (58cf8f9c3 2026-10-13) (Homebrew)" data-channel="1.99.1" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">ffcrate_shaders/</div>lib.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![no_std]
+<a href=#2 id=2 data-nosnippet>2</a></span><span class="doccomment">//! Declarative procedural materials for FFCrate renderers.
+<a href=#3 id=3 data-nosnippet>3</a>//!
+<a href=#4 id=4 data-nosnippet>4</a>//! Built-ins share a small uniform layout in `native/materials.metal`. Each
+<a href=#5 id=5 data-nosnippet>5</a>//! effect receives normalized coordinates and a resolved playback time. Add
+<a href=#6 id=6 data-nosnippet>6</a>//! effects there with a corresponding `Effect` and a representative palette in
+<a href=#7 id=7 data-nosnippet>7</a>//! Storybook. Keep drawing and hit-testing data in the host's scene.
+<a href=#8 id=8 data-nosnippet>8</a>
+<a href=#9 id=9 data-nosnippet>9</a>/// A procedural fill applied inside the bounds of a node.
+<a href=#10 id=10 data-nosnippet>10</a></span><span class="attr">#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+<a href=#11 id=11 data-nosnippet>11</a>#[repr(u32)]
+<a href=#12 id=12 data-nosnippet>12</a></span><span class="kw">pub enum </span>Effect {
+<a href=#13 id=13 data-nosnippet>13</a>    <span class="doccomment">/// A diagonal highlight and soft reflection for interactive controls.
+<a href=#14 id=14 data-nosnippet>14</a>    </span>Sheen,
+<a href=#15 id=15 data-nosnippet>15</a>    <span class="doccomment">/// Colored, diffused light for translucent surfaces.
+<a href=#16 id=16 data-nosnippet>16</a>    </span>Glass,
+<a href=#17 id=17 data-nosnippet>17</a>    <span class="doccomment">/// Orbital paths with moving points of light.
+<a href=#18 id=18 data-nosnippet>18</a>    </span>Orbits,
+<a href=#19 id=19 data-nosnippet>19</a>    <span class="doccomment">/// Soft, overlapping ribbons of light.
+<a href=#20 id=20 data-nosnippet>20</a>    </span>Aurora,
+<a href=#21 id=21 data-nosnippet>21</a>    <span class="doccomment">/// Brushed metal with a diagonal, softly tinted specular reflection.
+<a href=#22 id=22 data-nosnippet>22</a>    </span>Foil,
+<a href=#23 id=23 data-nosnippet>23</a>    <span class="doccomment">/// An elliptical light with transparent edges.
+<a href=#24 id=24 data-nosnippet>24</a>    </span>Glow,
+<a href=#25 id=25 data-nosnippet>25</a>    <span class="doccomment">/// A short-range field of tiny moving glints over a transparent surface.
+<a href=#26 id=26 data-nosnippet>26</a>    </span>Dust,
+<a href=#27 id=27 data-nosnippet>27</a>}
+<a href=#28 id=28 data-nosnippet>28</a>
+<a href=#29 id=29 data-nosnippet>29</a><span class="doccomment">/// Outcome of painting a material in a renderer.
+<a href=#30 id=30 data-nosnippet>30</a></span><span class="attr">#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+<a href=#31 id=31 data-nosnippet>31</a></span><span class="kw">pub enum </span>DrawStatus {
+<a href=#32 id=32 data-nosnippet>32</a>    <span class="doccomment">/// The backend cannot render this material. The caller paints its fallback.
+<a href=#33 id=33 data-nosnippet>33</a>    </span><span class="attr">#[default]
+<a href=#34 id=34 data-nosnippet>34</a>    </span>Unavailable,
+<a href=#35 id=35 data-nosnippet>35</a>    <span class="doccomment">/// The first frame is pending. The caller paints its fallback for now.
+<a href=#36 id=36 data-nosnippet>36</a>    </span>Pending,
+<a href=#37 id=37 data-nosnippet>37</a>    <span class="doccomment">/// The previous frame was drawn while a newer frame is pending.
+<a href=#38 id=38 data-nosnippet>38</a>    </span>Drawing,
+<a href=#39 id=39 data-nosnippet>39</a>    <span class="doccomment">/// The requested frame was drawn, or its bounds are fully clipped.
+<a href=#40 id=40 data-nosnippet>40</a>    </span>Ready,
+<a href=#41 id=41 data-nosnippet>41</a>}
+<a href=#42 id=42 data-nosnippet>42</a>
+<a href=#43 id=43 data-nosnippet>43</a><span class="doccomment">/// An sRGB material palette, intensity and playback speed.
+<a href=#44 id=44 data-nosnippet>44</a>///
+<a href=#45 id=45 data-nosnippet>45</a>/// Color components are non-premultiplied RGBA values from 0 to 1. A positive
+<a href=#46 id=46 data-nosnippet>46</a>/// speed plays the effect forward, a negative speed reverses it, and zero
+<a href=#47 id=47 data-nosnippet>47</a>/// holds the last displayed phase, starting at zero for a new material.
+<a href=#48 id=48 data-nosnippet>48</a></span><span class="attr">#[derive(Clone, Copy, Debug, PartialEq)]
+<a href=#49 id=49 data-nosnippet>49</a></span><span class="kw">pub struct </span>Material {
+<a href=#50 id=50 data-nosnippet>50</a>    <span class="kw">pub </span>effect: Effect,
+<a href=#51 id=51 data-nosnippet>51</a>    <span class="kw">pub </span>primary: [f32; <span class="number">4</span>],
+<a href=#52 id=52 data-nosnippet>52</a>    <span class="kw">pub </span>secondary: [f32; <span class="number">4</span>],
+<a href=#53 id=53 data-nosnippet>53</a>    <span class="kw">pub </span>strength: f32,
+<a href=#54 id=54 data-nosnippet>54</a>    <span class="kw">pub </span>speed: f32,
+<a href=#55 id=55 data-nosnippet>55</a>}
+<a href=#56 id=56 data-nosnippet>56</a>
+<a href=#57 id=57 data-nosnippet>57</a><span class="kw">impl </span>Material {
+<a href=#58 id=58 data-nosnippet>58</a>    <span class="kw">pub const fn </span>new(effect: Effect, primary: [f32; <span class="number">4</span>], secondary: [f32; <span class="number">4</span>]) -&gt; <span class="self">Self </span>{
+<a href=#59 id=59 data-nosnippet>59</a>        <span class="self">Self </span>{
+<a href=#60 id=60 data-nosnippet>60</a>            effect,
+<a href=#61 id=61 data-nosnippet>61</a>            primary,
+<a href=#62 id=62 data-nosnippet>62</a>            secondary,
+<a href=#63 id=63 data-nosnippet>63</a>            strength: <span class="number">1.0</span>,
+<a href=#64 id=64 data-nosnippet>64</a>            speed: <span class="number">0.0</span>,
+<a href=#65 id=65 data-nosnippet>65</a>        }
+<a href=#66 id=66 data-nosnippet>66</a>    }
+<a href=#67 id=67 data-nosnippet>67</a>
+<a href=#68 id=68 data-nosnippet>68</a>    <span class="doccomment">/// Set the intensity of the additional lighting from 0 to 2.
+<a href=#69 id=69 data-nosnippet>69</a>    </span><span class="kw">pub const fn </span>strength(<span class="kw-2">mut </span><span class="self">self</span>, strength: f32) -&gt; <span class="self">Self </span>{
+<a href=#70 id=70 data-nosnippet>70</a>        <span class="self">self</span>.strength = strength;
+<a href=#71 id=71 data-nosnippet>71</a>        <span class="self">self
+<a href=#72 id=72 data-nosnippet>72</a>    </span>}
+<a href=#73 id=73 data-nosnippet>73</a>
+<a href=#74 id=74 data-nosnippet>74</a>    <span class="doccomment">/// Set the playback rate relative to the effect's authored rate.
+<a href=#75 id=75 data-nosnippet>75</a>    </span><span class="kw">pub const fn </span>speed(<span class="kw-2">mut </span><span class="self">self</span>, speed: f32) -&gt; <span class="self">Self </span>{
+<a href=#76 id=76 data-nosnippet>76</a>        <span class="self">self</span>.speed = speed;
+<a href=#77 id=77 data-nosnippet>77</a>        <span class="self">self
+<a href=#78 id=78 data-nosnippet>78</a>    </span>}
+<a href=#79 id=79 data-nosnippet>79</a>}
+<a href=#80 id=80 data-nosnippet>80</a>
+<a href=#81 id=81 data-nosnippet>81</a><span class="attr">#[cfg(all(feature = <span class="string">"metal"</span>, target_os = <span class="string">"macos"</span>))]
+<a href=#82 id=82 data-nosnippet>82</a></span><span class="kw">mod </span>metal {
+<a href=#83 id=83 data-nosnippet>83</a>    <span class="kw">use </span>core::ffi::c_void;
+<a href=#84 id=84 data-nosnippet>84</a>
+<a href=#85 id=85 data-nosnippet>85</a>    <span class="kw">use super</span>::{DrawStatus, Material};
+<a href=#86 id=86 data-nosnippet>86</a>
+<a href=#87 id=87 data-nosnippet>87</a>    <span class="kw">const </span>SOURCE: <span class="kw-2">&amp;</span>[u8] = <span class="macro">include_bytes!</span>(<span class="string">"../native/materials.metal"</span>);
+<a href=#88 id=88 data-nosnippet>88</a>
+<a href=#89 id=89 data-nosnippet>89</a>    <span class="kw">unsafe extern </span><span class="string">"C" </span>{
+<a href=#90 id=90 data-nosnippet>90</a>        <span class="kw">fn </span>ffcrate_shader_draw_cg(
+<a href=#91 id=91 data-nosnippet>91</a>            context: <span class="kw-2">*mut </span>c_void,
+<a href=#92 id=92 data-nosnippet>92</a>            bounds: <span class="kw-2">*const </span>f32,
+<a href=#93 id=93 data-nosnippet>93</a>            corner_radius: f32,
+<a href=#94 id=94 data-nosnippet>94</a>            effect: u32,
+<a href=#95 id=95 data-nosnippet>95</a>            primary: <span class="kw-2">*const </span>f32,
+<a href=#96 id=96 data-nosnippet>96</a>            secondary: <span class="kw-2">*const </span>f32,
+<a href=#97 id=97 data-nosnippet>97</a>            strength: f32,
+<a href=#98 id=98 data-nosnippet>98</a>            instance: u64,
+<a href=#99 id=99 data-nosnippet>99</a>            elapsed_seconds: f32,
+<a href=#100 id=100 data-nosnippet>100</a>            opacity: f32,
+<a href=#101 id=101 data-nosnippet>101</a>            source: <span class="kw-2">*const </span>u8,
+<a href=#102 id=102 data-nosnippet>102</a>            source_size: usize,
+<a href=#103 id=103 data-nosnippet>103</a>        ) -&gt; u8;
+<a href=#104 id=104 data-nosnippet>104</a>        <span class="kw">fn </span>ffcrate_shader_redraw_epoch() -&gt; u64;
+<a href=#105 id=105 data-nosnippet>105</a>    }
+<a href=#106 id=106 data-nosnippet>106</a>
+<a href=#107 id=107 data-nosnippet>107</a>    <span class="doccomment">/// Draw the most recent available material image into a CoreGraphics context.
+<a href=#108 id=108 data-nosnippet>108</a>    ///
+<a href=#109 id=109 data-nosnippet>109</a>    /// A missing image schedules work asynchronously and reports the state
+<a href=#110 id=110 data-nosnippet>110</a>    /// through `DrawStatus`. Pass the resolved material time in seconds,
+<a href=#111 id=111 data-nosnippet>111</a>    /// including any playback rate or pause. Use zero for shared static
+<a href=#112 id=112 data-nosnippet>112</a>    /// materials. Give each animated material a unique, stable nonzero
+<a href=#113 id=113 data-nosnippet>113</a>    /// instance so it can keep its own image through playback changes.
+<a href=#114 id=114 data-nosnippet>114</a>    ///
+<a href=#115 id=115 data-nosnippet>115</a>    /// # Safety
+<a href=#116 id=116 data-nosnippet>116</a>    ///
+<a href=#117 id=117 data-nosnippet>117</a>    /// A non-null context must point to a live `CGContext` that can be used on
+<a href=#118 id=118 data-nosnippet>118</a>    /// the calling thread. Null uses the current AppKit graphics context.
+<a href=#119 id=119 data-nosnippet>119</a>    </span><span class="kw">pub unsafe fn </span>paint_core_graphics(
+<a href=#120 id=120 data-nosnippet>120</a>        context: <span class="kw-2">*mut </span>c_void,
+<a href=#121 id=121 data-nosnippet>121</a>        bounds: [f32; <span class="number">4</span>],
+<a href=#122 id=122 data-nosnippet>122</a>        corner_radius: f32,
+<a href=#123 id=123 data-nosnippet>123</a>        material: Material,
+<a href=#124 id=124 data-nosnippet>124</a>        instance: u64,
+<a href=#125 id=125 data-nosnippet>125</a>        elapsed_seconds: f32,
+<a href=#126 id=126 data-nosnippet>126</a>        opacity: f32,
+<a href=#127 id=127 data-nosnippet>127</a>    ) -&gt; DrawStatus {
+<a href=#128 id=128 data-nosnippet>128</a>        <span class="comment">// The native bridge copies all frame parameters before returning and
+<a href=#129 id=129 data-nosnippet>129</a>        // only retains the static shader source while it compiles.
+<a href=#130 id=130 data-nosnippet>130</a>        </span><span class="kw">let </span>status = <span class="kw">unsafe </span>{
+<a href=#131 id=131 data-nosnippet>131</a>            ffcrate_shader_draw_cg(
+<a href=#132 id=132 data-nosnippet>132</a>                context,
+<a href=#133 id=133 data-nosnippet>133</a>                bounds.as_ptr(),
+<a href=#134 id=134 data-nosnippet>134</a>                corner_radius,
+<a href=#135 id=135 data-nosnippet>135</a>                material.effect <span class="kw">as </span>u32,
+<a href=#136 id=136 data-nosnippet>136</a>                material.primary.as_ptr(),
+<a href=#137 id=137 data-nosnippet>137</a>                material.secondary.as_ptr(),
+<a href=#138 id=138 data-nosnippet>138</a>                material.strength,
+<a href=#139 id=139 data-nosnippet>139</a>                instance,
+<a href=#140 id=140 data-nosnippet>140</a>                elapsed_seconds,
+<a href=#141 id=141 data-nosnippet>141</a>                opacity,
+<a href=#142 id=142 data-nosnippet>142</a>                SOURCE.as_ptr(),
+<a href=#143 id=143 data-nosnippet>143</a>                SOURCE.len(),
+<a href=#144 id=144 data-nosnippet>144</a>            )
+<a href=#145 id=145 data-nosnippet>145</a>        };
+<a href=#146 id=146 data-nosnippet>146</a>        <span class="kw">match </span>status {
+<a href=#147 id=147 data-nosnippet>147</a>            <span class="number">1 </span>=&gt; DrawStatus::Pending,
+<a href=#148 id=148 data-nosnippet>148</a>            <span class="number">2 </span>=&gt; DrawStatus::Drawing,
+<a href=#149 id=149 data-nosnippet>149</a>            <span class="number">3 </span>=&gt; DrawStatus::Ready,
+<a href=#150 id=150 data-nosnippet>150</a>            <span class="kw">_ </span>=&gt; DrawStatus::Unavailable,
+<a href=#151 id=151 data-nosnippet>151</a>        }
+<a href=#152 id=152 data-nosnippet>152</a>    }
+<a href=#153 id=153 data-nosnippet>153</a>
+<a href=#154 id=154 data-nosnippet>154</a>    <span class="doccomment">/// Changes when the renderer becomes ready or publishes a material image.
+<a href=#155 id=155 data-nosnippet>155</a>    </span><span class="kw">pub fn </span>redraw_epoch() -&gt; u64 {
+<a href=#156 id=156 data-nosnippet>156</a>        <span class="kw">unsafe </span>{ ffcrate_shader_redraw_epoch() }
+<a href=#157 id=157 data-nosnippet>157</a>    }
+<a href=#158 id=158 data-nosnippet>158</a>}
+<a href=#159 id=159 data-nosnippet>159</a>
+<a href=#160 id=160 data-nosnippet>160</a><span class="attr">#[cfg(all(feature = <span class="string">"metal"</span>, target_os = <span class="string">"macos"</span>))]
+<a href=#161 id=161 data-nosnippet>161</a></span><span class="kw">pub use </span>metal::{paint_core_graphics, redraw_epoch};
+<a href=#162 id=162 data-nosnippet>162</a>
+<a href=#163 id=163 data-nosnippet>163</a><span class="attr">#[cfg(test)]
+<a href=#164 id=164 data-nosnippet>164</a></span><span class="kw">mod </span>tests {
+<a href=#165 id=165 data-nosnippet>165</a>    <span class="kw">use super</span>::{Effect, Material};
+<a href=#166 id=166 data-nosnippet>166</a>
+<a href=#167 id=167 data-nosnippet>167</a>    <span class="attr">#[test]
+<a href=#168 id=168 data-nosnippet>168</a>    </span><span class="kw">fn </span>material_motion_is_opt_in_and_palette_survives_configuration() {
+<a href=#169 id=169 data-nosnippet>169</a>        <span class="kw">let </span>primary = [<span class="number">0.12</span>, <span class="number">0.08</span>, <span class="number">0.19</span>, <span class="number">1.0</span>];
+<a href=#170 id=170 data-nosnippet>170</a>        <span class="kw">let </span>secondary = [<span class="number">0.23</span>, <span class="number">0.31</span>, <span class="number">0.45</span>, <span class="number">0.85</span>];
+<a href=#171 id=171 data-nosnippet>171</a>        <span class="kw">let </span>material = Material::new(Effect::Orbits, primary, secondary);
+<a href=#172 id=172 data-nosnippet>172</a>        <span class="macro">assert_eq!</span>(material.speed, <span class="number">0.0</span>);
+<a href=#173 id=173 data-nosnippet>173</a>        <span class="macro">assert_eq!</span>(material.strength, <span class="number">1.0</span>);
+<a href=#174 id=174 data-nosnippet>174</a>
+<a href=#175 id=175 data-nosnippet>175</a>        <span class="kw">let </span>animated = material.speed(-<span class="number">0.4</span>).strength(<span class="number">1.5</span>);
+<a href=#176 id=176 data-nosnippet>176</a>        <span class="macro">assert_eq!</span>(animated.effect, Effect::Orbits);
+<a href=#177 id=177 data-nosnippet>177</a>        <span class="macro">assert_eq!</span>(animated.primary, primary);
+<a href=#178 id=178 data-nosnippet>178</a>        <span class="macro">assert_eq!</span>(animated.secondary, secondary);
+<a href=#179 id=179 data-nosnippet>179</a>        <span class="macro">assert_eq!</span>(animated.speed, -<span class="number">0.4</span>);
+<a href=#180 id=180 data-nosnippet>180</a>        <span class="macro">assert_eq!</span>(animated.strength, <span class="number">1.5</span>);
+<a href=#181 id=181 data-nosnippet>181</a>    }
+<a href=#182 id=182 data-nosnippet>182</a>}
+</code></pre></div></section></main></body></html>

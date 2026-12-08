@@ -1,0 +1,9 @@
+(function() {
+    var type_impls = Object.fromEntries([["ffcrate",[["<details class=\"toggle implementors-toggle\" open><summary><section id=\"impl-TemporalText%3CT%3E\" class=\"impl\"><a class=\"src rightside\" href=\"src/ffcrate/widgets/date_picker/format.rs.html#174-182\">Source</a><a href=\"#impl-TemporalText%3CT%3E\" class=\"anchor\">§</a><h3 class=\"code-header\">impl&lt;T: <a class=\"trait\" href=\"ffcrate/trait.PickerValue.html\" title=\"trait ffcrate::PickerValue\">PickerValue</a>&gt; <a class=\"struct\" href=\"ffcrate/struct.TemporalText.html\" title=\"struct ffcrate::TemporalText\">TemporalText</a>&lt;T&gt;</h3></section></summary><div class=\"impl-items\"><section id=\"method.new\" class=\"method\"><a class=\"src rightside\" href=\"src/ffcrate/widgets/date_picker/format.rs.html#175-177\">Source</a><h4 class=\"code-header\">pub fn <a href=\"#method.new\" class=\"fn\">new</a>(value: T) -&gt; Self</h4></section><section id=\"method.format\" class=\"method\"><a class=\"src rightside\" href=\"src/ffcrate/widgets/date_picker/format.rs.html#178-181\">Source</a><h4 class=\"code-header\">pub fn <a href=\"#method.format\" class=\"fn\">format</a>(self, format: <a class=\"struct\" href=\"ffcrate/struct.DateTimeFormat.html\" title=\"struct ffcrate::DateTimeFormat\">DateTimeFormat</a>) -&gt; Self</h4></section></div></details>",0,"ffcrate::widgets::date_picker::format::DateText","ffcrate::widgets::date_picker::format::TimeText","ffcrate::widgets::date_picker::format::DateTimeText"]]]]);
+    if (window.register_type_impls) {
+        window.register_type_impls(type_impls);
+    } else {
+        window.pending_type_impls = type_impls;
+    }
+})()
+//{"start":55,"fragment_lengths":[1452]}

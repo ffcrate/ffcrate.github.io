@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Decision","Delivery"],"fn":["recognize"],"struct":["Inbox","LayoutMatch","Match","Route","RouteLayout","Slot","Target"]};

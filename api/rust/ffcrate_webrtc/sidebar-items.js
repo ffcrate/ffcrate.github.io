@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["BROWSER_MODULE"],"enum":["CandidateType","Description","Event","IcePolicy"],"struct":["IceCandidate","IceRoute","IceServer","Peer","Stream"]};

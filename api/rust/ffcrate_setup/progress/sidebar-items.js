@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ROW_HEIGHT","VISIBLE_STEPS"],"enum":["Step"],"fn":["elapsed","file_size"],"struct":["Timeline","Transfer"]};

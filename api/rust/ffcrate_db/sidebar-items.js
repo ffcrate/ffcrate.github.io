@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Param","Value"],"mod":["query","records"],"struct":["Connection","Error","Migration","Rows"]};

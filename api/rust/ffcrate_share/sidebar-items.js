@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Clipboard"],"struct":["Attachment","Inbox","Incoming","ShareTarget"]};

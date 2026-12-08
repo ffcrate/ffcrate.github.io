@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DeviceOrientation","Rotation","ScreenOrientation"],"struct":["Orientation"]};

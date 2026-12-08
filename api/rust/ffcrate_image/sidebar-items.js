@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_PIXELS"],"enum":["Error","Filter","Turn"],"mod":["svg"],"struct":["Crop","Image"]};

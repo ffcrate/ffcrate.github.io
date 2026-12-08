@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["PhotoKind","Selection"],"fn":["documents","photos","selection","sources"],"struct":["FileDialog","PhotoPicker"]};

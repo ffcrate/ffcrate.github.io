@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["INLINE_POLICY","MAX_DOCUMENT","MAX_MESSAGE"],"enum":["SourceError","WebCommand"],"fn":["resolve"],"struct":["Origin","WebView"]};

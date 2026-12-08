@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["active","clear_decoded","configure","decoded_epoch","decoded_limits","resolve","revision"],"struct":["Images","Settings"]};

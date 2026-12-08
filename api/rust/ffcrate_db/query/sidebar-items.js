@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["count_all"],"struct":["Assignment","Column","Command","Expr","Order","Query","Source","Statement","Table"],"trait":["Projection","SqlValue"]};

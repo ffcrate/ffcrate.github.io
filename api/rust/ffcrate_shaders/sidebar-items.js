@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DrawStatus","Effect"],"fn":["paint_core_graphics","redraw_epoch"],"struct":["Material"]};

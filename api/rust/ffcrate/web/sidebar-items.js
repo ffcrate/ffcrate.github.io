@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CONTEXT_MENU_BROWSER","DND_BROWSER","EDITORS_BROWSER","HERO_BROWSER","NOTIFICATIONS_BROWSER","NOTIFICATIONS_SERVICE_WORKER","SCROLL_EDGES_BROWSER"],"fn":["dispatch","escape_html","json_string"],"struct":["Dom","Session"]};

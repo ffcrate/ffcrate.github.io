@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DRAG_DISTANCE"],"enum":["Mode","ReorderError"],"fn":["edge_velocity"],"struct":["Reorder","Transfer"]};

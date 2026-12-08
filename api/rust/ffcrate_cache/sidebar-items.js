@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Admission"],"struct":["Cache","Config","Entry","GroupConfig","GroupStats","Limits","MemoryCache"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"attr":["component"],"macro":["classes","file_routes","view"]};

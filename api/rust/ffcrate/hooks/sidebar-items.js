@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["ComponentScene","Context","ContextKey","ContextSnapshot","ElementRef","HookEvent","ImperativeRef","Scope","State","StoreSignal","Worklet"],"trait":["HookValue"],"type":["EffectCleanup"]};

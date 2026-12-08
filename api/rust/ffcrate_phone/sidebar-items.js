@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"static":["COUNTRIES"],"struct":["Country","PhoneNumber"]};

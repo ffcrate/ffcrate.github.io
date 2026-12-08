@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="light" data-preview-revision="51662887b1b81e32" dir="ltr" data-docs-prefix="/zh-hans" data-search-index="/assets/search-zh-hans.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FFCrate 的文档、库和组件。">
+<title>库 · FFCrate</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="describedby" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/disclosure.css">
+<script src="/assets/theme.js"></script>
+<script type="module" src="/assets/site.js?v=51662887b1b81e32"></script>
+
+<link rel="alternate" hreflang="en" href="/libraries/">
+<link rel="alternate" hreflang="ru" href="/ru/libraries/">
+<link rel="alternate" hreflang="zh-Hans" href="/zh-hans/libraries/">
+<link rel="alternate" hreflang="de" href="/de/libraries/">
+<link rel="alternate" hreflang="es" href="/es/libraries/">
+<link rel="alternate" hreflang="ar" href="/ar/libraries/">
+<link rel="alternate" hreflang="he" href="/he/libraries/">
+<link rel="alternate" hreflang="x-default" href="/libraries/"></head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+<header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="/zh-hans/" aria-label="FFCrate 首页"><img src="/assets/mark.svg" width="30" height="30" alt="">FFCrate<span>文档</span></a>
+    <div class="top-actions">
+      <a class="top-migration" data-header-migration href="/zh-hans/migrate/">迁移</a>
+      <a class="top-storybook" href="/playground/">Storybook <svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"></path></svg></a>
+      <details class="language-picker" data-language-menu><summary aria-label="语言 · 简体中文"><span class="language-name"><bdi>简体中文</bdi></span><span class="language-code" aria-hidden="true">ZH</span></summary><div class="language-options"><a href="/libraries/" lang="en" dir="ltr" hreflang="en" aria-label="English"><bdi>English</bdi></a><a href="/ru/libraries/" lang="ru" dir="ltr" hreflang="ru" aria-label="Русский"><bdi>Русский</bdi></a><a href="/zh-hans/libraries/" lang="zh-Hans" dir="ltr" hreflang="zh-Hans" aria-label="简体中文" aria-current="true"><bdi>简体中文</bdi></a><a href="/de/libraries/" lang="de" dir="ltr" hreflang="de" aria-label="Deutsch"><bdi>Deutsch</bdi></a><a href="/es/libraries/" lang="es" dir="ltr" hreflang="es" aria-label="Español"><bdi>Español</bdi></a><a href="/ar/libraries/" lang="ar" dir="rtl" hreflang="ar" aria-label="العربية"><bdi>العربية</bdi></a><a href="/he/libraries/" lang="he" dir="rtl" hreflang="he" aria-label="עברית"><bdi>עברית</bdi></a></div></details>
+      <button type="button" class="search-open mobile-search" data-open-search aria-label="搜索文档"><span class="search-glyph" aria-hidden="true"></span></button>
+      <button type="button" class="theme-toggle" data-toggle-theme aria-label="切换主题"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"></path></svg></button>
+    </div>
+  </div>
+</header>
+<div class="docs-shell">
+  <details class="docs-rail" data-docs-menu open>
+  <summary class="docs-menu-toggle"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>菜单</span>
+    <span class="docs-menu-current" data-docs-menu-current>参考手册</span><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"></path></svg></summary>
+  <div class="docs-rail-content">
+    <div class="docs-rail-top">
+      <button type="button" class="search-open rail-search" data-open-search aria-label="搜索文档">
+        <span class="search-glyph" aria-hidden="true"></span><span>搜索</span><kbd dir="ltr">⌘ K</kbd>
+      </button>
+      <nav class="docs-areas" aria-label="文档章节"><a data-doc-area="home" href="/zh-hans/"><span class="nav-icon"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11 12 4l9 7M5.5 10v10h13V10M10 20v-6h4v6"></path></svg></span><span>首页</span></a><a data-doc-area="guides" href="/zh-hans/guides/"><span class="nav-icon"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5c-2.6-2-6.2-2.6-9-1.6v13.6c3-1 6.5-.4 9 1.6 2.5-2 6-2.6 9-1.6V4.9c-2.8-1-6.4-.4-9 1.6v13.6M6 8.5c1.2-.1 2.2.1 3.1.6M15 9.1c.9-.5 1.9-.7 3.1-.6"></path></svg></span><span>指南</span></a><a data-doc-area="migrate" href="/zh-hans/migrate/"><span class="nav-icon"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h15m-4-4 4 4-4 4m5 6H5m4-4-4 4 4 4"></path></svg></span><span>迁移</span></a><a data-doc-area="tools" href="/zh-hans/agents/"><span class="nav-icon"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2.5 5 2.5 2-2.5 2m4.7.5h4.1"></path></svg></span><span>工具</span></a><a data-doc-area="reference" href="/zh-hans/libraries/" aria-current="page"><span class="nav-icon"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.2 12 3.7l8.5 4.5-8.5 4.6-8.5-4.6Zm0 4.9 8.5 4.6 8.5-4.6m-17 4.5 8.5 4.5 8.5-4.5"></path></svg></span><span>参考手册</span></a><a data-doc-area="practice" href="/zh-hans/preview/"><span class="nav-icon"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17V7A2.5 2.5 0 0 1 6 4.5Zm4 4.7 5 2.8-5 2.8V9.2Z"></path></svg></span><span>实践</span></a></nav>
+    </div>
+    <nav class="sidebar docs-section-menu" aria-label="分区导航" data-sidebar="reference"><details class="side-group" data-side-group="libraries" data-ff-disclosure open><summary data-ff-disclosure-trigger>图书馆 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel><div><div class="side-children"><a href="/zh-hans/libraries/" aria-current="page">所有库</a><details class="side-group" data-side-group="libraries-0" data-ff-disclosure><summary data-ff-disclosure-trigger>基础 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/libraries/core/">FFCrate 核心</a><a href="/zh-hans/libraries/macros/">标记宏</a></div></div></div></details><details class="side-group" data-side-group="libraries-1" data-ff-disclosure><summary data-ff-disclosure-trigger>接口 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/libraries/layout/">布局与列表</a><a href="/zh-hans/libraries/controls/">控件</a><a href="/zh-hans/libraries/theme/">样式</a><a href="/zh-hans/libraries/layers/">浮层</a></div></div></div></details><details class="side-group" data-side-group="libraries-2" data-ff-disclosure><summary data-ff-disclosure-trigger>数据 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/libraries/table/">表格</a><a href="/zh-hans/libraries/rich-document/">文档与 Markdown</a></div></div></div></details><details class="side-group" data-side-group="libraries-3" data-ff-disclosure><summary data-ff-disclosure-trigger>执行 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/libraries/gestures/">手势</a><a href="/zh-hans/libraries/animation/">动画</a><a href="/zh-hans/libraries/hooks/">Hook</a><a href="/zh-hans/libraries/routing/">导航与深层链接</a><a href="/zh-hans/libraries/worklets/">线程与任务</a></div></div></div></details><details class="side-group" data-side-group="libraries-4" data-ff-disclosure><summary data-ff-disclosure-trigger>平台 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/libraries/desktop/">桌面宿主</a><a href="/zh-hans/libraries/web/">Web 宿主</a></div></div></div></details><details class="side-group" data-side-group="libraries-5" data-ff-disclosure><summary data-ff-disclosure-trigger>工具 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span> 软件</summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/libraries/devtools/">DevTools</a><a href="/zh-hans/libraries/fast-refresh/">Fast Refresh</a><a href="/zh-hans/libraries/icon-font/">图标与 Icon Studio</a><a href="/zh-hans/libraries/storybook/">Storybook</a><a href="/zh-hans/libraries/preview/">设备预览</a></div></div></div></details><details class="side-group" data-side-group="libraries-6" data-ff-disclosure><summary data-ff-disclosure-trigger>交付 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/libraries/ota/">OTA 更新</a><a href="/zh-hans/libraries/pack/">打包工具</a></div></div></div></details><a href="/zh-hans/libraries/storage-options/">数据存储</a></div></div></div></details><details class="side-group" data-side-group="components" data-ff-disclosure><summary data-ff-disclosure-trigger><span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span> 组件</summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/">所有组件</a><details class="side-group" data-side-group="components-0" data-ff-disclosure><summary data-ff-disclosure-trigger>布局 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span> 组合</summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/column/">Column</a><a href="/zh-hans/components/row/">Row</a><a href="/zh-hans/components/grid/">Grid</a><a href="/zh-hans/components/stack/">Stack</a><a href="/zh-hans/components/spacer/">Spacer</a></div></div></div></details><details class="side-group" data-side-group="components-1" data-ff-disclosure><summary data-ff-disclosure-trigger>列表和数据 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/scroll-view/">ScrollView</a><a href="/zh-hans/components/sticky-sidebar/">StickySidebar</a><a href="/zh-hans/components/flash-list/">FlashList</a><a href="/zh-hans/components/virtual-rows/">VirtualRows</a><a href="/zh-hans/components/table/">Table</a></div></div></div></details><details class="side-group" data-side-group="components-2" data-ff-disclosure><summary data-ff-disclosure-trigger>导言和行动 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/button/">Button</a><a href="/zh-hans/components/button-group/">ButtonGroup</a><a href="/zh-hans/components/pressable/">Pressable</a><a href="/zh-hans/components/progress/">Progress</a><a href="/zh-hans/components/skeleton/">Skeleton</a><a href="/zh-hans/components/disclosure/">披露</a><a href="/zh-hans/components/form/">Form</a><a href="/zh-hans/components/field/">Field</a><a href="/zh-hans/components/input/">Input</a><a href="/zh-hans/components/text-area/">TextArea</a><a href="/zh-hans/components/checkbox/">Checkbox</a><a href="/zh-hans/components/radio/">Radio</a><a href="/zh-hans/components/radio-group/">RadioGroup</a><a href="/zh-hans/components/switch/">Switch</a><a href="/zh-hans/components/select/">Select</a></div></div></div></details><details class="side-group" data-side-group="components-3" data-ff-disclosure><summary data-ff-disclosure-trigger>文本与媒体 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/text/">Text</a><a href="/zh-hans/components/image/">Image</a><a href="/zh-hans/components/icon/">Icon</a><a href="/zh-hans/components/rich-editor/">RichDocument 编辑器</a><a href="/zh-hans/components/markdown/">Markdown</a></div></div></div></details><details class="side-group" data-side-group="components-4" data-ff-disclosure><summary data-ff-disclosure-trigger>浮动层<span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/popup/">Popup</a><a href="/zh-hans/components/popover/">Popover</a><a href="/zh-hans/components/dialog/">Dialog</a><a href="/zh-hans/components/tooltip/">Tooltip</a><a href="/zh-hans/components/portal/">Portal</a><a href="/zh-hans/components/bottom-sheet/">底页</a></div></div></div></details><details class="side-group" data-side-group="components-5" data-ff-disclosure><summary data-ff-disclosure-trigger>互动 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/gesture-detector/">GestureDetector</a><a href="/zh-hans/components/navigation-stack/">NavigationStack</a><a href="/zh-hans/components/slot/">Slot</a><a href="/zh-hans/components/link/">Link</a><a href="/zh-hans/components/app-link/">AppLink</a><a href="/zh-hans/components/backdrop-blur/">Backdrop blur</a></div></div></div></details><details class="side-group" data-side-group="components-6" data-ff-disclosure><summary data-ff-disclosure-trigger>Windows和系统 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/context-menu/">ContextMenu</a><a href="/zh-hans/components/title-bar/">TitleBar</a><a href="/zh-hans/components/window-button/">WindowButton</a><a href="/zh-hans/components/menu-bar-extra/">MenuBarExtra</a></div></div></div></details><details class="side-group" data-side-group="components-7" data-ff-disclosure><summary data-ff-disclosure-trigger>编辑<span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/components/palette/">Palette</a></div></div></div></details></div></div></div></details><details class="side-group" data-side-group="packages" data-ff-disclosure><summary data-ff-disclosure-trigger>包件和Rust API <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/api/">Cargo 包列表</a><a href="/zh-hans/api/#foundation">核心与基础组件</a><a href="/zh-hans/api/#components">组件</a><a href="/zh-hans/api/#data">数据与网络</a><a href="/zh-hans/api/#platform">平台</a><a href="/zh-hans/api/#tools">工具</a><a href="/zh-hans/api/#apps">Storybook 应用</a><a href="/zh-hans/api/#examples">实例</a></div></div></div></details><details class="side-group" data-side-group="ecosystem" data-ff-disclosure><summary data-ff-disclosure-trigger>生态系统 <span data-ff-disclosure-indicator><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></span></summary><div data-ff-disclosure-panel data-ff-disclosure-collapsed><div><div class="side-children"><a href="/zh-hans/ecosystem/">生态系统图谱</a><a href="/zh-hans/ecosystem/#package-comparison">模块比较</a><a href="/zh-hans/libraries/#sdk">Expo SDK</a><a href="/zh-hans/libraries/#sdk-media">音频、视频和图像</a><a href="/zh-hans/libraries/#sdk-data">数据、文件和网络</a><a href="/zh-hans/libraries/#sdk-ui">图表和系统界面</a><a href="/zh-hans/libraries/#sdk-device">传感器、地质位置和设备</a><a href="/zh-hans/libraries/#sdk-platform">平台服务和许可</a><a href="/zh-hans/libraries/#sdk-runtime">核心、导航和供应</a><a href="/zh-hans/libraries/#sdk-third-party">各方包 Expo SDK</a></div></div></div></details></nav>
+  </div>
+</details>
+  <div class="docs-body">
+    <div id="docs-outlet"><main id="main" class="container docs-layout catalogue-layout" data-catalogue><header class="page-heading"><h1>库与模块</h1><p class="lede">模块 FFCrate,ExpoSDK 和外部参考。 卡片包含覆盖范围，并提供文件的链接。</p></header>
+  <div class="library-shortcuts" aria-label="受欢迎模块"><a href="/zh-hans/libraries/preview/"><span>设备预览</span> <span aria-hidden="true">→</span></a><a href="/zh-hans/libraries/controls/"><span>控件</span> <span aria-hidden="true">→</span></a><a href="/zh-hans/libraries/web/"><span>Web 宿主</span> <span aria-hidden="true">→</span></a><a href="/zh-hans/libraries/ota/"><span>OTA 更新</span> <span aria-hidden="true">→</span></a></div>
+  <div class="ecosystem-toolbar library-toolbar">
+    <label class="filter-query"><span class="sr-only">找到模块</span><span class="search-glyph" aria-hidden="true"></span>
+    <input type="search" data-filter-query placeholder="名称、包或机会" dir="auto"></label>
+    <label><span class="sr-only">状态 FFCrate</span><select data-status-pick><option value="">所有状态</option><option value="built">已实现</option><option value="partial">部分实现</option><option value="reference">外部项目</option></select></label>
+    <output data-result-count aria-live="polite">显示 135 项，共 135 项</output>
+  </div>
+  <section id="ffcrate" data-group class="library-first-party" aria-labelledby="ffcrate-libraries">
+    <div class="section-heading"><h2 id="ffcrate-libraries">FFCrate</h2><a class="text-link" href="/zh-hans/api/">Rust API →</a></div>
+    <div class="module-grid"><a class="module-card" href="/zh-hans/libraries/core/" data-item data-status="built" data-category="基础" data-search="Model Scene Node ffcrate FFCrate 核心 ↗ 根据状态构建场景，处理操作，并在原生 Canvas 或浏览器 DOM 中渲染树。 FFCrate ffcrate Build a scene from state, handle actions and render its tree on a native Canvas or in the browser DOM.">
+    <div class="module-art art-core" aria-hidden="true"><div class="paper-grid"></div><ol class="flow"><li>Model</li><li>Scene</li><li>Node</li></ol></div>
+    <div class="module-body"><span class="module-api">ffcrate</span>
+    <h3>核心 FFCrate<span aria-hidden="true">↗</span></h3>
+    <p>根据状态构建场景，处理操作，并在原生 Canvas 或浏览器 DOM 中渲染树。</p></div></a><a class="module-card" href="/zh-hans/libraries/macros/" data-item data-status="built" data-category="基础" data-search="看见! &lt;Column gap={12.0}&gt; &lt;Text /&gt; } ffcrate-macros 标记宏 ↗ 在 Rust 中编写 JSX 树，在编译时检查工具类和路由声明。 ffcrate-macros Write a JSX tree in Rust. Check utility classes and route declarations at compile time.">
+    <div class="module-art art-code" aria-hidden="true"><div class="paper-grid"></div><div class="tile-code"><span>看见!</span><span>  &lt;Column gap={12.0}&gt;</span><span>    &lt;Text /&gt;</span><span>}</span></div></div>
+    <div class="module-body"><span class="module-api">ffcrate-macros</span>
+    <h3>标记的宏<span aria-hidden="true">↗</span></h3>
+    <p>在 Rust 中编写 JSX 树，在编译时检查工具类和路由声明。</p></div></a><a class="module-card" href="/zh-hans/libraries/layout/" data-item data-status="built" data-category="界面" data-search="Node · ScrollView · FlashList 布局与列表 ↗ 用 Flex 或 Grid 排列子节点，长列表可滚动并按需渲染行。 Node · ScrollView · FlashList Arrange children with flex or grid. Use scrolling and virtualized rows for long lists.">
+    <div class="module-art art-layout" aria-hidden="true"><div class="paper-grid"></div><div class="tile-grid"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="module-body"><span class="module-api">Node · ScrollView · FlashList</span>
+    <h3>编辑和列表<span aria-hidden="true">↗</span></h3>
+    <p>用 Flex 或 Grid 排列子节点，长列表可滚动并按需渲染行。</p></div></a><a class="module-card" href="/zh-hans/libraries/controls/" data-item data-status="built" data-category="界面" data-search="汽车 已验证 Button · Field · Select 控件 ↗ 用有标签的字段、按钮、开关和可搜索的选择器构建表单。 Button · Field · Select Build forms with labeled fields, buttons, switches and searchable selection.">
+    <div class="module-art art-controls" aria-hidden="true"><div class="paper-grid"></div><div class="tile-controls"><div class="tile-field"><span>汽车</span><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"></path></svg></div>
+        <div class="tile-control-row"><i></i><span>已验证</span><b></b></div><div class="tile-progress"></div></div></div>
+    <div class="module-body"><span class="module-api">Button · Field · Select</span>
+    <h3>管理元素<span aria-hidden="true">↗</span></h3>
+    <p>用有标签的字段、按钮、开关和可搜索的选择器构建表单。</p></div></a><a class="module-card" href="/zh-hans/libraries/theme/" data-item data-status="built" data-category="界面" data-search="ColorRole · Theme · classes! 样式 ↗ 用随明暗主题变化的语义颜色，以及控制间距、布局和状态的工具类。 ColorRole · Theme · classes! Use color roles that follow the light or dark theme, plus utility classes for spacing, layout and state.">
+    <div class="module-art art-colors" aria-hidden="true"><div class="paper-grid"></div><div class="tile-colors"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="module-body"><span class="module-api">ColorRole · Theme · classes!</span>
+    <h3>编辑<span aria-hidden="true">↗</span></h3>
+    <p>用随明暗主题变化的语义颜色，以及控制间距、布局和状态的工具类。</p></div></a><a class="module-card" href="/zh-hans/libraries/layers/" data-item data-status="built" data-category="界面" data-search="项目编辑器 黑人 Atlas 项目 Portal · GlobalId 浮层 ↗ 让弹出层或提示框锚定控件，打开模态对话框，或将已挂载内容移入 Portal。 Portal · GlobalId Anchor a popup or tooltip to a control, open a modal dialog or move mounted content into a portal.">
+    <div class="module-art art-layers" aria-hidden="true"><div class="paper-grid"></div><div class="tile-layer"><div class="tile-field">项目编辑器</div><span class="tile-connector"><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M9 18h9V9"></path></svg></span>
+        <div class="tile-popup"><b>黑人</b><span>Atlas 项目</span></div></div></div>
+    <div class="module-body"><span class="module-api">Portal · GlobalId</span>
+    <h3>浮动层<span aria-hidden="true">↗</span></h3>
+    <p>让弹出层或提示框锚定控件，打开模态对话框，或将已挂载内容移入 Portal。</p></div></a><a class="module-card" href="/zh-hans/libraries/table/" data-item data-status="built" data-category="数据" data-search="日期 项目 任务 11月22日,日内瓦 Atlas系统 1 148 11月23日,日内瓦 诺瓦 1 177 ffcrate-table 表格 ↗ 用 Rust 类型定义列，支持排序、行选择和包含起止日期的范围筛选。 ffcrate-table Define columns with Rust types, sort the records, select rows and filter by an inclusive date range.">
+    <div class="module-art art-table" aria-hidden="true"><div class="paper-grid"></div><div class="tile-table"><div><span>日期</span><span>项目</span><span>任务</span></div>
+        <div><span>11月22日,日内瓦</span><span>Atlas系统</span><b>1 148</b></div>
+        <div><span>11月23日,日内瓦</span><span>诺瓦</span><b>1 177</b></div></div></div>
+    <div class="module-body"><span class="module-api">ffcrate-table</span>
+    <h3>表<span aria-hidden="true">↗</span></h3>
+    <p>用 Rust 类型定义列，支持排序、行选择和包含起止日期的范围筛选。</p></div></a><a class="module-card" href="/zh-hans/libraries/rich-document/" data-item data-status="built" data-category="数据" data-search="项目摘要 Atlas 项目 准备接受审查。 RichDocument · RichCommand 文档与 Markdown ↗ 在原生宿主中编辑格式文本和行内图像，导入或导出受支持的 Markdown 语法。 Markdown RichDocument · RichCommand Edit styled text and inline images on native hosts. Import and export the supported Markdown syntax.">
+    <div class="module-art art-rich" aria-hidden="true"><div class="paper-grid"></div><div class="tile-paper"><b>项目摘要</b><span><strong>Atlas 项目</strong> 准备接受审查。</span><i></i><i></i></div></div>
+    <div class="module-body"><span class="module-api">RichDocument · RichCommand</span>
+    <h3>文件和 Markdown<span aria-hidden="true">↗</span></h3>
+    <p>在原生宿主中编辑格式文本和行内图像，导入或导出受支持的 Markdown 语法。</p></div></a><a class="module-card" href="/zh-hans/libraries/gestures/" data-item data-status="built" data-category="运行时" data-search="指标 识别者 Action GestureDetector 手势 ↗ 识别点按、拖动和多点触控手势，组合识别器并处理场景需要的手势阶段。 GestureDetector Recognize taps, drags and multi-touch gestures. Combine recognizers and handle the phases your scene needs.">
+    <div class="module-art art-gesture" aria-hidden="true"><div class="paper-grid"></div><ol class="flow"><li>指标</li><li>识别者</li><li>Action</li></ol></div>
+    <div class="module-body"><span class="module-api">GestureDetector</span>
+    <h3>性交<span aria-hidden="true">↗</span></h3>
+    <p>识别点按、拖动和多点触控手势，组合识别器并处理场景需要的手势阶段。</p></div></a><a class="module-card" href="/zh-hans/libraries/animation/" data-item data-status="built" data-category="运行时" data-search="过渡 动画 · 过渡 动画 ↗ 通过共用的时长和缓动设置，为属性变化和按下反馈添加动画。 Animate · Transition Animate property changes and press feedback with shared timing and easing.">
+    <div class="module-art art-chart" aria-hidden="true"><div class="paper-grid"></div><div class="tile-chart"><span>过渡</span><div><i style="--bar:32%"></i><i style="--bar:44%"></i><i style="--bar:57%"></i><i style="--bar:42%"></i><i style="--bar:59%"></i><i style="--bar:56%"></i><i style="--bar:28%"></i><i style="--bar:38%"></i><i style="--bar:65%"></i><i style="--bar:61%"></i><i style="--bar:51%"></i><i style="--bar:69%"></i><i style="--bar:65%"></i><i style="--bar:48%"></i><i style="--bar:59%"></i><i style="--bar:74%"></i></div></div></div>
+    <div class="module-body"><span class="module-api">动画 · 过渡</span>
+    <h3>动画<span aria-hidden="true">↗</span></h3>
+    <p>通过共用的时长和缓动设置，为属性变化和按下反馈添加动画。</p></div></a><a class="module-card" href="/zh-hans/libraries/hooks/" data-item data-status="built" data-category="运行时" data-search="看见! &lt;Column gap={12.0}&gt; &lt;Text /&gt; } ffcrate::hooks Hook ↗ 在场景里保存组件状态、运行 Effect、读取上下文并订阅外部存储。 ffcrate::hooks Keep component state, run effects, read context and subscribe to external stores inside a scene.">
+    <div class="module-art art-code" aria-hidden="true"><div class="paper-grid"></div><div class="tile-code"><span>看见!</span><span>  &lt;Column gap={12.0}&gt;</span><span>    &lt;Text /&gt;</span><span>}</span></div></div>
+    <div class="module-body"><span class="module-api">ffcrate::hooks</span>
+    <h3>胡基<span aria-hidden="true">↗</span></h3>
+    <p>在场景里保存组件状态、运行 Effect、读取上下文并订阅外部存储。</p></div></a><a class="module-card" href="/zh-hans/libraries/routing/" data-item data-status="built" data-category="运行时" data-search="信件 路线 屏幕 file_routes! · NavigationStack 导航与深层链接 ↗ 匹配文件路由，返回时保留页面状态，并通过深层链接打开应用。 deep links file_routes! · NavigationStack Match a file-based route, preserve state when going back and open an app from a deep link.">
+    <div class="module-art art-route" aria-hidden="true"><div class="paper-grid"></div><ol class="flow"><li>信件</li><li>路线</li><li>屏幕</li></ol></div>
+    <div class="module-body"><span class="module-api">file_routes! · NavigationStack</span>
+    <h3>航行和深链<span aria-hidden="true">↗</span></h3>
+    <p>匹配文件路由，返回时保留页面状态，并通过深层链接打开应用。</p></div></a><a class="module-card" href="/zh-hans/libraries/worklets/" data-item data-status="built" data-category="运行时" data-search="和 Worklets Worklet · Worker 线程与任务 ↗ 在具名后台 Worker 中运行任务，将进度、结果或取消消息返回给场景。 Worklet · Worker Run work on named background workers and send progress, results or cancellation back to the scene.">
+    <div class="module-art art-threads" aria-hidden="true"><div class="paper-grid"></div><div class="tile-chart"><span>和 Worklets</span><div><i style="--bar:32%"></i><i style="--bar:44%"></i><i style="--bar:57%"></i><i style="--bar:42%"></i><i style="--bar:59%"></i><i style="--bar:56%"></i><i style="--bar:28%"></i><i style="--bar:38%"></i><i style="--bar:65%"></i><i style="--bar:61%"></i><i style="--bar:51%"></i><i style="--bar:69%"></i><i style="--bar:65%"></i><i style="--bar:48%"></i><i style="--bar:59%"></i><i style="--bar:74%"></i></div></div></div>
+    <div class="module-body"><span class="module-api">Worklet · Worker</span>
+    <h3>流量和任务<span aria-hidden="true">↗</span></h3>
+    <p>在具名后台 Worker 中运行任务，将进度、结果或取消消息返回给场景。</p></div></a><a class="module-card" href="/zh-hans/libraries/desktop/" data-item data-status="built" data-category="平台" data-search="ffcrate::desktop 桌面宿主 ↗ 打开原生窗口，定制标题栏，并在菜单栏或通知区域显示控件。 Desktop host ffcrate::desktop Open native windows, provide a custom title bar and show controls in the menu bar or notification area.">
+    <div class="module-art art-desktop" aria-hidden="true"><div class="paper-grid"></div><div class="tile-window"><i></i><div><span></span><span></span><span></span></div></div></div>
+    <div class="module-body"><span class="module-api">ffcrate::desktop</span>
+    <h3>桌面主机<span aria-hidden="true">↗</span></h3>
+    <p>打开原生窗口，定制标题栏，并在菜单栏或通知区域显示控件。</p></div></a><a class="module-card" href="/zh-hans/libraries/web/" data-item data-status="built" data-category="平台" data-search="ffcrate::web · Wasm Web 宿主 ↗ 生成语义化 HTML，通过 Rust/Wasm 会话处理输入，并离线访问公开路由。 Web host ffcrate::web · Wasm Render semantic HTML, handle input with a Rust/Wasm session and serve public routes offline.">
+    <div class="module-art art-browser" aria-hidden="true"><div class="paper-grid"></div><div class="tile-window"><i></i><div><span></span><span></span><span></span></div></div></div>
+    <div class="module-body"><span class="module-api">ffcrate::web · Wasm</span>
+    <h3>网页主机<span aria-hidden="true">↗</span></h3>
+    <p>生成语义化 HTML，通过 Rust/Wasm 会话处理输入，并离线访问公开路由。</p></div></a><a class="module-card" href="/zh-hans/libraries/devtools/" data-item data-status="built" data-category="工具" data-search="和 Worklets ffcrate::devtools DevTools ↗ 检查已挂载的树，编辑支持的 Hook 值，并分析渲染、内存和各线程的回调频率。 DevTools ffcrate::devtools Inspect the mounted tree, edit supported hook values and profile renders, memory and thread callback rates.">
+    <div class="module-art art-threads" aria-hidden="true"><div class="paper-grid"></div><div class="tile-chart"><span>和 Worklets</span><div><i style="--bar:32%"></i><i style="--bar:44%"></i><i style="--bar:57%"></i><i style="--bar:42%"></i><i style="--bar:59%"></i><i style="--bar:56%"></i><i style="--bar:28%"></i><i style="--bar:38%"></i><i style="--bar:65%"></i><i style="--bar:61%"></i><i style="--bar:51%"></i><i style="--bar:69%"></i><i style="--bar:65%"></i><i style="--bar:48%"></i><i style="--bar:59%"></i><i style="--bar:74%"></i></div></div></div>
+    <div class="module-body"><span class="module-api">ffcrate::devtools</span>
+    <h3>DevTools<span aria-hidden="true">↗</span></h3>
+    <p>检查已挂载的树，编辑支持的 Hook 值，并分析渲染、内存和各线程的回调频率。</p></div></a><a class="module-card" href="/zh-hans/libraries/fast-refresh/" data-item data-status="built" data-category="工具" data-search="看见! &lt;Column gap={12.0}&gt; &lt;Text /&gt; } ffcrate::live Fast Refresh ↗ 在开发期间重新加载兼容的 Rust 场景，保留原生宿主的状态。 Fast Refresh ffcrate::live Reload a compatible Rust scene in development while the native host keeps its state.">
+    <div class="module-art art-code" aria-hidden="true"><div class="paper-grid"></div><div class="tile-code"><span>看见!</span><span>  &lt;Column gap={12.0}&gt;</span><span>    &lt;Text /&gt;</span><span>}</span></div></div>
+    <div class="module-body"><span class="module-api">ffcrate::live</span>
+    <h3>Fast Refresh<span aria-hidden="true">↗</span></h3>
+    <p>在开发期间重新加载兼容的 Rust 场景，保留原生宿主的状态。</p></div></a><a class="module-card" href="/zh-hans/libraries/icon-font/" data-item data-status="built" data-category="工具" data-search="ffcrate-icon-font 图标与 Icon Studio ↗ 将 SVG 轮廓转换为 TrueType 字体，对比字形和原始 SVG，并生成带类型的图标名。 Icon Studio ffcrate-icon-font Convert SVG outlines to a TrueType font, compare glyphs with their SVGs and generate typed icon names.">
+    <div class="module-art art-icons" aria-hidden="true"><div class="paper-grid"></div><div class="tile-icons"><i><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"></path></svg></i><i><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12 5 5 10-10"></path></svg></i><i><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"></path></svg></i><i><svg class="ui-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></i></div></div>
+    <div class="module-body"><span class="module-api">ffcrate-icon-font</span>
+    <h3>图标和 Icon Studio<span aria-hidden="true">↗</span></h3>
+    <p>将 SVG 轮廓转换为 TrueType 字体，对比字形和原始 SVG，并生成带类型的图标名。</p></div></a><a class="module-card" href="/zh-hans/libraries/storybook/" data-item data-status="built" data-category="工具" data-search="ffcrate-gallery · ffcrate-web-storybook Storybook ↗ 在原生宿主和浏览器中试用共享场景，调整控件参数并运行 JSX 示例。 Storybook ffcrate-gallery · ffcrate-web-storybook Try shared scenes in native and web hosts with editable controls and runnable JSX examples.">
+    <div class="module-art art-browser" aria-hidden="true"><div class="paper-grid"></div><div class="tile-window"><i></i><div><span></span><span></span><span></span></div></div></div>
+    <div class="module-body"><span class="module-api">ffcrate-gallery · ffcrate-web-storybook</span>
+    <h3>Storybook<span aria-hidden="true">↗</span></h3>
+    <p>在原生宿主和浏览器中试用共享场景，调整控件参数并运行 JSX 示例。</p></div></a><a class="module-card" href="/zh-hans/libraries/preview/" data-item data-status="built" data-category="工具" data-search="ffcrate-preview 设备预览 ↗ 在浏览器预览中切换 macOS、Windows、iOS 和 Android 配置，检查布局、输入和安全区。 ffcrate-preview Test layout, input and safe areas in browser previews with macOS, Windows, iOS and Android profiles.">
+    <div class="module-art art-desktop" aria-hidden="true"><div class="paper-grid"></div><div class="tile-window"><i></i><div><span></span><span></span><span></span></div></div></div>
+    <div class="module-body"><span class="module-api">ffcrate-preview</span>
+    <h3>设备预测<span aria-hidden="true">↗</span></h3>
+    <p>在浏览器预览中切换 macOS、Windows、iOS 和 Android 配置，检查布局、输入和安全区。</p></div></a><a class="module-card" href="/zh-hans/libraries/ota/" data-item data-status="built" data-category="构建与分发" data-search="来源 签名 包 ffcrate::ota OTA 更新 ↗ 检查 HTTPS 镜像，验证包签名后安装最新的兼容版本。 OTA ffcrate::ota Check HTTPS mirrors and install the newest compatible release after verifying the package signature.">
+    <div class="module-art art-release" aria-hidden="true"><div class="paper-grid"></div><ol class="flow"><li>来源</li><li>签名</li><li>包</li></ol></div>
+    <div class="module-body"><span class="module-api">ffcrate::ota</span>
+    <h3>更新 OTA<span aria-hidden="true">↗</span></h3>
+    <p>检查 HTTPS 镜像，验证包签名后安装最新的兼容版本。</p></div></a><a class="module-card" href="/zh-hans/libraries/pack/" data-item data-status="built" data-category="构建与分发" data-search="放射 携带 网 / 离线 ffcrate-pack 打包工具 ↗ 将应用打包为便携归档、小型在线安装程序或完整的离线安装程序。 ffcrate-pack Package an app as a portable archive, a small online installer or a complete offline installer.">
+    <div class="module-art art-release" aria-hidden="true"><div class="paper-grid"></div><ol class="flow"><li>放射</li><li>携带</li><li>网 / 离线</li></ol></div>
+    <div class="module-body"><span class="module-api">ffcrate-pack</span>
+    <h3>包装<span aria-hidden="true">↗</span></h3>
+    <p>将应用打包为便携归档、小型在线安装程序或完整的离线安装程序。</p></div></a></div>
+  </section>
+  <section id="storage" class="sdk-catalogue" data-group aria-labelledby="storage-libraries">
+    <div class="section-heading"><h2 id="storage-libraries">数据存储</h2>
+    <a class="text-link" href="/zh-hans/libraries/storage-options/">比较存储</a></div>
+    <article class="sdk-card" id="external-mmkv" data-item data-status="reference" data-search="外部项目 MMKV 同步存储密钥和值，显示文件在内存 Android,iOS,macOS,Windows,POSIX 和 HarmonyOS NEXT。 MMKV Tencent/MMKV Android, iOS, macOS, Windows, POSIX HarmonyOS NEXT.">
+      <div class="sdk-card-head"><code dir="ltr">Tencent/MMKV</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h3><a href="https://github.com/Tencent/MMKV" translate="no" dir="ltr">MMKV <span aria-hidden="true">↗</span></a></h3>
+      <p>同步存储密钥和值，显示文件在内存 Android,iOS,macOS,Windows,POSIX 和 HarmonyOS NEXT。</p></article>
+  </section>
+  <section id="sdk" class="sdk-catalogue" data-group aria-labelledby="expo-libraries">
+    <div class="section-heading"><h2 id="expo-libraries">Expo SDK</h2><a class="text-link" href="https://docs.expo.dev/versions/latest/">官方目录</a></div>
+    <p class="section-intro">指南模块 SDK,Expo 路由器 Expo 和其列出的第三方包。 参考状态指出外部模块，目前尚未存在 FFCrate。</p>
+    <section class="sdk-section" id="sdk-media" data-group><h3>音频、视频和图像<small>11</small></h3><div class="sdk-grid"><article class="sdk-card" id="expo-audio" data-item data-status="partial" data-search="部分实现 Audio (expo-audio) 播放和录制音频，音频会议和屏幕锁定控制。 在苹果,Android和Web上播放和录制. ffcrate-audio → Audio (expo-audio) expo-audio Apple, Android Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-audio</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/audio" translate="no" dir="ltr">Audio (expo-audio) <span aria-hidden="true">↗</span></a></h4>
+      <p>播放和录制音频，音频会议和屏幕锁定控制。</p><p class="sdk-note">在苹果,Android和Web上播放和录制.</p><a class="coverage-link" href="/api/rust/ffcrate_audio/">ffcrate-audio →</a></article><article class="sdk-card" id="expo-camera" data-item data-status="partial" data-search="部分实现 Camera 预览摄像头、照片、视频和字符串扫描。 在苹果,Android和兼容浏览器上构建了预览和扫描QR和条码. ffcrate-media → Camera expo-camera QR Apple, Android Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-camera</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/camera" translate="no" dir="ltr">Camera <span aria-hidden="true">↗</span></a></h4>
+      <p>预览摄像头、照片、视频和字符串扫描。</p><p class="sdk-note">在苹果,Android和兼容浏览器上构建了预览和扫描QR和条码.</p><a class="coverage-link" href="/api/rust/ffcrate_media/">ffcrate-media →</a></article><article class="sdk-card" id="expo-image" data-item data-status="built" data-search="已实现 Image 加载、缓存和显示不同模式的图像。 图像，适合和切割参数。 核心 FFCrate → Image expo-image fit Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-image</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/image" translate="no" dir="ltr">Image <span aria-hidden="true">↗</span></a></h4>
+      <p>加载、缓存和显示不同模式的图像。</p><p class="sdk-note">图像，适合和切割参数。</p><a class="coverage-link" href="/zh-hans/libraries/core/">核心 FFCrate →</a></article><article class="sdk-card" id="expo-imagemanipulator" data-item data-status="partial" data-search="部分实现 ImageManipulator 切割、大规模化、旋转和保存新图像。 运行,旋转,反射和缩放 RGBA.PNG 和本土文件解码. ffcrate-image → ImageManipulator expo-image-manipulator RGBA. PNG Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-image-manipulator</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/imagemanipulator" translate="no" dir="ltr">ImageManipulator <span aria-hidden="true">↗</span></a></h4>
+      <p>切割、大规模化、旋转和保存新图像。</p><p class="sdk-note">运行,旋转,反射和缩放 RGBA.PNG 和本土文件解码.</p><a class="coverage-link" href="/api/rust/ffcrate_image/">ffcrate-image →</a></article><article class="sdk-card" id="expo-imagepicker" data-item data-status="partial" data-search="部分实现 ImagePicker 从系统画廊或摄像头中选择照片和视频。 从系统媒体库中选择照片和视频,射击是单独的脚本. ffcrate-pickers → ImagePicker expo-image-picker — Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-image-picker</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/imagepicker" translate="no" dir="ltr">ImagePicker <span aria-hidden="true">↗</span></a></h4>
+      <p>从系统画廊或摄像头中选择照片和视频。</p><p class="sdk-note">从系统媒体库中选择照片和视频,射击是单独的脚本.</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-pickers">ffcrate-pickers →</a></article><article class="sdk-card" id="expo-live-photo" data-item data-status="partial" data-search="部分实现 LivePhoto 在 Apple 设备上播放 Live Photos。 在苹果平台上导出一对原创和原创预览. ffcrate-media → LivePhoto expo-live-photo Live Photos Apple. Apple. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-live-photo</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/live-photo" translate="no" dir="ltr">LivePhoto <span aria-hidden="true">↗</span></a></h4>
+      <p>在 Apple 设备上播放 Live Photos。</p><p class="sdk-note">在苹果平台上导出一对原创和原创预览.</p><a class="coverage-link" href="/api/rust/ffcrate_media/">ffcrate-media →</a></article><article class="sdk-card" id="expo-media-library" data-item data-status="partial" data-search="部分实现 MediaLibrary 许可，照片，视频和专辑在系统媒体网。 图片,视频,专辑和移动平台逐页发送. ffcrate-media-library → MediaLibrary expo-media-library Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-media-library</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/media-library" translate="no" dir="ltr">MediaLibrary <span aria-hidden="true">↗</span></a></h4>
+      <p>许可，照片，视频和专辑在系统媒体网。</p><p class="sdk-note">图片,视频,专辑和移动平台逐页发送.</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-media-library">ffcrate-media-library →</a></article><article class="sdk-card" id="expo-media-library-legacy" data-item data-status="reference" data-search="外部项目 MediaLibrary (legacy) 以前的功能性 API 媒体。 MediaLibrary (legacy) expo-media-library API Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-media-library</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/media-library-legacy" translate="no" dir="ltr">MediaLibrary (legacy) <span aria-hidden="true">↗</span></a></h4>
+      <p>以前的功能性 API 媒体。</p></article><article class="sdk-card" id="expo-speech" data-item data-status="partial" data-search="部分实现 Speech 语言合成与声音，速度和高度的选择。 兼容浏览器中的系统合成,本地识别和语言包. ffcrate-speech → Speech expo-speech Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-speech</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/speech" translate="no" dir="ltr">Speech <span aria-hidden="true">↗</span></a></h4>
+      <p>语言合成与声音，速度和高度的选择。</p><p class="sdk-note">兼容浏览器中的系统合成,本地识别和语言包.</p><a class="coverage-link" href="/api/rust/ffcrate_speech/">ffcrate-speech →</a></article><article class="sdk-card" id="expo-video" data-item data-status="partial" data-search="部分实现 Video (expo-video) 播放视频，布弗，字幕和图像在图像中。 内建视频,位置,全屏模式,WebVTT和PiP,兼顾主机能力. ffcrate-video → Video (expo-video) expo-video WebVTT PiP Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-video</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/video" translate="no" dir="ltr">Video (expo-video) <span aria-hidden="true">↗</span></a></h4>
+      <p>播放视频，布弗，字幕和图像在图像中。</p><p class="sdk-note">内建视频,位置,全屏模式,WebVTT和PiP,兼顾主机能力.</p><a class="coverage-link" href="/api/rust/ffcrate_video/">ffcrate-video →</a></article><article class="sdk-card" id="expo-video-thumbnails" data-item data-status="built" data-search="已实现 VideoThumbnails 创建视频小型按指定时间标记。 在苹果,Android和Web上,大小限时拍摄. ffcrate-video → VideoThumbnails expo-video-thumbnails Apple, Android Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-video-thumbnails</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/video-thumbnails" translate="no" dir="ltr">VideoThumbnails <span aria-hidden="true">↗</span></a></h4>
+      <p>创建视频小型按指定时间标记。</p><p class="sdk-note">在苹果,Android和Web上,大小限时拍摄.</p><a class="coverage-link" href="/api/rust/ffcrate_video/">ffcrate-video →</a></article></div></section><section class="sdk-section" id="sdk-data" data-group><h3>数据、文件和网络<small>11</small></h3><div class="sdk-grid"><article class="sdk-card" id="expo-asset" data-item data-status="built" data-search="已实现 Asset 与应用程序或通过 URL 提供的资源的加载和存储。 来自文件,构建字节和HTTPS的资源. ffcrate-assets → Asset expo-asset URL. HTTPS. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-asset</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/asset" translate="no" dir="ltr">Asset <span aria-hidden="true">↗</span></a></h4>
+      <p>与应用程序或通过 URL 提供的资源的加载和存储。</p><p class="sdk-note">来自文件,构建字节和HTTPS的资源.</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-assets">ffcrate-assets →</a></article><article class="sdk-card" id="expo-blob" data-item data-status="built" data-search="已实现 Blob 双重对象与 Blob 界面，碎片阅读和流处理。 不可更改的字节,切片和流读有限制. ffcrate-blob → Blob expo-blob Blob, Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-blob</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/blob" translate="no" dir="ltr">Blob <span aria-hidden="true">↗</span></a></h4>
+      <p>双重对象与 Blob 界面，碎片阅读和流处理。</p><p class="sdk-note">不可更改的字节,切片和流读有限制.</p><a class="coverage-link" href="/api/rust/ffcrate_blob/">ffcrate-blob →</a></article><article class="sdk-card" id="expo-clipboard" data-item data-status="partial" data-search="部分实现 Clipboard 阅读和记录文本和其他系统布法格式。 在本地主机和浏览器中键入文本, HTML 和图像交换。 格式取决于 OS 。 ffcrate-share → Clipboard expo-clipboard HTML Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-clipboard</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/clipboard" translate="no" dir="ltr">Clipboard <span aria-hidden="true">↗</span></a></h4>
+      <p>阅读和记录文本和其他系统布法格式。</p><p class="sdk-note">在本地主机和浏览器中键入文本, HTML 和图像交换。 格式取决于 OS 。</p><a class="coverage-link" href="/api/rust/ffcrate_share/">ffcrate-share →</a></article><article class="sdk-card" id="expo-crypto" data-item data-status="partial" data-search="部分实现 Crypto 黑客，加密偶然和关键交易。 流式SHA-256,HMAC,HKDF和系统随机. ffcrate-crypto → Crypto expo-crypto SHA-256, HMAC, HKDF Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-crypto</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/crypto" translate="no" dir="ltr">Crypto <span aria-hidden="true">↗</span></a></h4>
+      <p>黑客，加密偶然和关键交易。</p><p class="sdk-note">流式SHA-256,HMAC,HKDF和系统随机.</p><a class="coverage-link" href="/api/rust/ffcrate_crypto/">ffcrate-crypto →</a></article><article class="sdk-card" id="expo-document-picker" data-item data-status="built" data-search="已实现 DocumentPicker 通过系统对话选择文件。 通过 FileDialog 的文件选择。 ffcrate-pickers → DocumentPicker expo-document-picker FileDialog. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-document-picker</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/document-picker" translate="no" dir="ltr">DocumentPicker <span aria-hidden="true">↗</span></a></h4>
+      <p>通过系统对话选择文件。</p><p class="sdk-note">通过 FileDialog 的文件选择。</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-pickers">ffcrate-pickers →</a></article><article class="sdk-card" id="expo-filesystem" data-item data-status="partial" data-search="部分实现 FileSystem 访问文件、目录和阅读和记录流。 原生文件,目录,限制读取和原子替换。在网络上,OPFS是通过ffcrate系统访问的. ffcrate-files → FileSystem expo-file-system OPFS ffcrate-system. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-file-system</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/filesystem" translate="no" dir="ltr">FileSystem <span aria-hidden="true">↗</span></a></h4>
+      <p>访问文件、目录和阅读和记录流。</p><p class="sdk-note">原生文件,目录,限制读取和原子替换。在网络上,OPFS是通过ffcrate系统访问的.</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-files">ffcrate-files →</a></article><article class="sdk-card" id="expo-filesystem-legacy" data-item data-status="reference" data-search="外部项目 FileSystem (legacy) 以前的程序 API 文件系统，下载和发送。 FileSystem (legacy) expo-file-system API Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-file-system</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/filesystem-legacy" translate="no" dir="ltr">FileSystem (legacy) <span aria-hidden="true">↗</span></a></h4>
+      <p>以前的程序 API 文件系统，下载和发送。</p></article><article class="sdk-card" id="expo-network" data-item data-status="built" data-search="已实现 Network 网络连接的类型和状态，包括互联网可用性。 快照和订阅,互联网访问,HTTP验证和可选GraphQL验证. ffcrate-network → Network expo-network HTTP GraphQL. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-network</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/network" translate="no" dir="ltr">Network <span aria-hidden="true">↗</span></a></h4>
+      <p>网络连接的类型和状态，包括互联网可用性。</p><p class="sdk-note">快照和订阅,互联网访问,HTTP验证和可选GraphQL验证.</p><a class="coverage-link" href="/api/rust/ffcrate_network/">ffcrate-network →</a></article><article class="sdk-card" id="expo-securestore" data-item data-status="built" data-search="已实现 SecureStore 微小的秘密在 OS 的数据库中。 键链 Android Keystore和Windows 证书管理器. ffcrate-secrets → SecureStore expo-secure-store Keychain, Android Keystore Windows Credential Manager. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-secure-store</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/securestore" translate="no" dir="ltr">SecureStore <span aria-hidden="true">↗</span></a></h4>
+      <p>微小的秘密在 OS 的数据库中。</p><p class="sdk-note">键链 Android Keystore和Windows 证书管理器.</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-secrets">ffcrate-secrets →</a></article><article class="sdk-card" id="expo-server" data-item data-status="partial" data-search="部分实现 Server HTTP 和服务器路线环境 Expo。 地元 SSR 和静态出口。 网页主持人 Server expo-server HTTP Expo. SSR Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-server</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/server" translate="no" dir="ltr">Server <span aria-hidden="true">↗</span></a></h4>
+      <p>HTTP 和服务器路线环境 Expo。</p><p class="sdk-note">地元 SSR 和静态出口。</p><a class="coverage-link" href="/zh-hans/libraries/web/">网页主持人</a></article><article class="sdk-card" id="expo-sqlite" data-item data-status="partial" data-search="部分实现 SQLite 地点 SQLite、请求、交易和准备的表达。 Composable typed queries, transactions and migrations through system SQLite on native hosts. ffcrate-db → SQLite expo-sqlite SQLite, SQLite Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sqlite</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/sqlite" translate="no" dir="ltr">SQLite <span aria-hidden="true">↗</span></a></h4>
+      <p>地点 SQLite、请求、交易和准备的表达。</p><p class="sdk-note">Composable typed queries, transactions and migrations through system SQLite on native hosts.</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-db">ffcrate-db →</a></article></div></section><section class="sdk-section" id="sdk-ui" data-group><h3>图表和系统界面<small>15</small></h3><div class="sdk-grid"><article class="sdk-card" id="expo-blur-view" data-item data-status="built" data-search="已实现 BlurView 将内容清洗在半透明的表面上。 模糊表面后方的内容。 形成 → BlurView expo-blur-view Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-blur-view</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/blur-view" translate="no" dir="ltr">BlurView <span aria-hidden="true">↗</span></a></h4>
+      <p>将内容清洗在半透明的表面上。</p><p class="sdk-note">模糊表面后方的内容。</p><a class="coverage-link" href="/zh-hans/libraries/theme/">形成 →</a></article><article class="sdk-card" id="expo-checkbox" data-item data-status="built" data-search="已实现 Checkbox 可转换的旗帜，有可用性标志和签名。 带混合状态的 Checkbox。 管理元素 → Checkbox expo-checkbox Checkbox Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-checkbox</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/checkbox" translate="no" dir="ltr">Checkbox <span aria-hidden="true">↗</span></a></h4>
+      <p>可转换的旗帜，有可用性标志和签名。</p><p class="sdk-note">带混合状态的 Checkbox。</p><a class="coverage-link" href="/zh-hans/libraries/controls/">管理元素 →</a></article><article class="sdk-card" id="expo-font" data-item data-status="built" data-search="已实现 Font 地点或远程字体的下载和注册。 地点字体和典型格利夫。 图标和 Icon Studio → Font expo-font Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-font</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/font" translate="no" dir="ltr">Font <span aria-hidden="true">↗</span></a></h4>
+      <p>地点或远程字体的下载和注册。</p><p class="sdk-note">地点字体和典型格利夫。</p><a class="coverage-link" href="/zh-hans/libraries/icon-font/">图标和 Icon Studio →</a></article><article class="sdk-card" id="expo-glass-effect" data-item data-status="partial" data-search="部分实现 GlassEffect 苹果系统玻璃表面及其组合。 玻璃表面有模糊的,有色的和光泽的. ffcrate-graphics → GlassEffect expo-glass-effect Apple Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-glass-effect</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/glass-effect" translate="no" dir="ltr">GlassEffect <span aria-hidden="true">↗</span></a></h4>
+      <p>苹果系统玻璃表面及其组合。</p><p class="sdk-note">玻璃表面有模糊的,有色的和光泽的.</p><a class="coverage-link" href="/api/rust/ffcrate_graphics/">ffcrate-graphics →</a></article><article class="sdk-card" id="expo-gl-view" data-item data-status="partial" data-search="部分实现 GLView 原始表面 WebGL 类似 API。 在DOM和本土主机中管理GPU表面和阴影器. ffcrate-graphics → GLView expo-gl-view API. DOM Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-gl-view</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/gl-view" translate="no" dir="ltr">GLView <span aria-hidden="true">↗</span></a></h4>
+      <p>原始表面 WebGL 类似 API。</p><p class="sdk-note">在DOM和本土主机中管理GPU表面和阴影器.</p><a class="coverage-link" href="/api/rust/ffcrate_graphics/">ffcrate-graphics →</a></article><article class="sdk-card" id="expo-linear-gradient" data-item data-status="built" data-search="已实现 LinearGradient 线性花园与花朵和停车场。 Canvas和DOM中的线性节点梯度,方向和颜色点. 核心 FFCrate → LinearGradient expo-linear-gradient Canvas DOM. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-linear-gradient</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/linear-gradient" translate="no" dir="ltr">LinearGradient <span aria-hidden="true">↗</span></a></h4>
+      <p>线性花园与花朵和停车场。</p><p class="sdk-note">Canvas和DOM中的线性节点梯度,方向和颜色点.</p><a class="coverage-link" href="/zh-hans/libraries/core/">核心 FFCrate →</a></article><article class="sdk-card" id="expo-mesh-gradient" data-item data-status="partial" data-search="部分实现 MeshGradient 彩色网与可控制点和顺利的互动。 带有移动点和RGBA光栅化的彩色网格. ffcrate-graphics → MeshGradient expo-mesh-gradient RGBA. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-mesh-gradient</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/mesh-gradient" translate="no" dir="ltr">MeshGradient <span aria-hidden="true">↗</span></a></h4>
+      <p>彩色网与可控制点和顺利的互动。</p><p class="sdk-note">带有移动点和RGBA光栅化的彩色网格.</p><a class="coverage-link" href="/api/rust/ffcrate_graphics/">ffcrate-graphics →</a></article><article class="sdk-card" id="expo-navigation-bar" data-item data-status="partial" data-search="部分实现 NavigationBar 系统导航板的格式和可见性 Android。 Android导航栏和iOS家用指示器的可见度. ffcrate-system → NavigationBar expo-navigation-bar Android. Android iOS. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-navigation-bar</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/navigation-bar" translate="no" dir="ltr">NavigationBar <span aria-hidden="true">↗</span></a></h4>
+      <p>系统导航板的格式和可见性 Android。</p><p class="sdk-note">Android导航栏和iOS家用指示器的可见度.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-screen-orientation" data-item data-status="partial" data-search="部分实现 ScreenOrientation 接收和阻止屏幕方向。 iOS,Android和兼容浏览器的定向和锁定命令的快照. ffcrate-orientation → ScreenOrientation expo-screen-orientation iOS, Android Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-screen-orientation</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/screen-orientation" translate="no" dir="ltr">ScreenOrientation <span aria-hidden="true">↗</span></a></h4>
+      <p>接收和阻止屏幕方向。</p><p class="sdk-note">iOS,Android和兼容浏览器的定向和锁定命令的快照.</p><a class="coverage-link" href="/api/rust/ffcrate_orientation/">ffcrate-orientation →</a></article><article class="sdk-card" id="expo-splash-screen" data-item data-status="partial" data-search="部分实现 SplashScreen 管理到应用准备之前的存款。 移动窗口的屏幕保护器管理. ffcrate-system → SplashScreen expo-splash-screen Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-splash-screen</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/splash-screen" translate="no" dir="ltr">SplashScreen <span aria-hidden="true">↗</span></a></h4>
+      <p>管理到应用准备之前的存款。</p><p class="sdk-note">移动窗口的屏幕保护器管理.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-status-bar" data-item data-status="partial" data-search="部分实现 StatusBar 状态系统线符号的可见性和颜色。 iOS和Android系统图标的可见度和对比度. ffcrate-system → StatusBar expo-status-bar iOS Android. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-status-bar</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/status-bar" translate="no" dir="ltr">StatusBar <span aria-hidden="true">↗</span></a></h4>
+      <p>状态系统线符号的可见性和颜色。</p><p class="sdk-note">iOS和Android系统图标的可见度和对比度.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-symbols" data-item data-status="partial" data-search="部分实现 Symbols SF Symbols 系统和平台格利夫的选项。 自己的典型式格利福集。 图标和 Icon Studio → Symbols expo-symbols SF Symbols Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-symbols</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/symbols" translate="no" dir="ltr">Symbols <span aria-hidden="true">↗</span></a></h4>
+      <p>SF Symbols 系统和平台格利夫的选项。</p><p class="sdk-note">自己的典型式格利福集。</p><a class="coverage-link" href="/zh-hans/libraries/icon-font/">图标和 Icon Studio →</a></article><article class="sdk-card" id="expo-system-ui" data-item data-status="partial" data-search="部分实现 SystemUI 根系统表面颜色和优先主题。 主题、Chrome 窗口和系统状态栏。 桌面主机 SystemUI expo-system-ui chrome Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-system-ui</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/system-ui" translate="no" dir="ltr">SystemUI <span aria-hidden="true">↗</span></a></h4>
+      <p>根系统表面颜色和优先主题。</p><p class="sdk-note">主题、Chrome 窗口和系统状态栏。</p><a class="coverage-link" href="/zh-hans/libraries/desktop/">桌面主机</a></article><article class="sdk-card" id="expo-widgets" data-item data-status="partial" data-search="部分实现 Widgets 屏幕锁定的 WidgetiOS 和 Live Activities。 通过单独的系统表面为WidgetKit和Android App Widget提供快照. ffcrate-widgets → Widgets expo-widgets iOS Live Activities WidgetKit Android App Widgets Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-widgets</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/widgets" translate="no" dir="ltr">Widgets <span aria-hidden="true">↗</span></a></h4>
+      <p>屏幕锁定的 WidgetiOS 和 Live Activities。</p><p class="sdk-note">通过单独的系统表面为WidgetKit和Android App Widget提供快照.</p><a class="coverage-link" href="/api/rust/ffcrate_widgets/">ffcrate-widgets →</a></article><article class="sdk-card" id="expo-ui" data-item data-status="partial" data-search="部分实现 Expo UI 平台组件 SwiftUI 和 Jetpack Compose 通过 ExpoUI。 总目录 FFCrate UIKit 组件取决于平台。 管理元素 → Expo UI @expo/ui SwiftUI Jetpack Compose Expo UI. FFCrate. UIKit Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@expo/ui</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/ui" translate="no" dir="ltr">Expo UI <span aria-hidden="true">↗</span></a></h4>
+      <p>平台组件 SwiftUI 和 Jetpack Compose 通过 ExpoUI。</p><p class="sdk-note">总目录 FFCrate UIKit 组件取决于平台。</p><a class="coverage-link" href="/zh-hans/libraries/controls/">管理元素 →</a></article></div></section><section class="sdk-section" id="sdk-device" data-group><h3>传感器、地形和设备<small>18</small></h3><div class="sdk-grid"><article class="sdk-card" id="expo-accelerometer" data-item data-status="built" data-search="已实现 Accelerometer 加速三轴的设备。 加速在三轴上以m/s2. ffcrate-system → Accelerometer expo-sensors Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sensors</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/accelerometer" translate="no" dir="ltr">Accelerometer <span aria-hidden="true">↗</span></a></h4>
+      <p>加速三轴的设备。</p><p class="sdk-note">加速在三轴上以m/s2.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-barometer" data-item data-status="partial" data-search="部分实现 Barometer 气体压力和相对高度。 GPA对支持的iOS和Android设备的压力. ffcrate-system → Barometer expo-sensors iOS Android. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sensors</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/barometer" translate="no" dir="ltr">Barometer <span aria-hidden="true">↗</span></a></h4>
+      <p>气体压力和相对高度。</p><p class="sdk-note">GPA对支持的iOS和Android设备的压力.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-battery" data-item data-status="built" data-search="已实现 Battery 充电水平、营养和节能模式。 电荷状态和节能,要考虑装置的能力. ffcrate-system → Battery expo-battery Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-battery</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/battery" translate="no" dir="ltr">Battery <span aria-hidden="true">↗</span></a></h4>
+      <p>充电水平、营养和节能模式。</p><p class="sdk-note">电荷状态和节能,要考虑装置的能力.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-brightness" data-item data-status="partial" data-search="部分实现 Brightness 阅读和更改屏幕亮度。 Android窗口的亮度,iOS屏幕,并在Windows上与DDC/CI一起进行监视. ffcrate-system → Brightness expo-brightness Android, iOS DDC/CI Windows. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-brightness</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/brightness" translate="no" dir="ltr">Brightness <span aria-hidden="true">↗</span></a></h4>
+      <p>阅读和更改屏幕亮度。</p><p class="sdk-note">Android窗口的亮度,iOS屏幕,并在Windows上与DDC/CI一起进行监视.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-cellular" data-item data-status="partial" data-search="部分实现 Cellular 运营商、连接类型和移动网络的世代。 关于iOS和Android的无线电技术和现有汇总网络信息. ffcrate-system → Cellular expo-cellular iOS Android. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-cellular</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/cellular" translate="no" dir="ltr">Cellular <span aria-hidden="true">↗</span></a></h4>
+      <p>运营商、连接类型和移动网络的世代。</p><p class="sdk-note">关于iOS和Android的无线电技术和现有汇总网络信息.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-device" data-item data-status="partial" data-search="部分实现 Device 制造商、模型、操作系统和设备类。 OS,模型,架构,处理器和内存,字段取决于主机. ffcrate-system → Device expo-device Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-device</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/device" translate="no" dir="ltr">Device <span aria-hidden="true">↗</span></a></h4>
+      <p>制造商、模型、操作系统和设备类。</p><p class="sdk-note">OS,模型,架构,处理器和内存,字段取决于主机.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-devicemotion" data-item data-status="partial" data-search="部分实现 DeviceMotion 指向、加速和设备旋转速度。 加速计和陀螺仪的单独图像,还没有单一的动作和定向图片. ffcrate-system → DeviceMotion expo-sensors Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sensors</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/devicemotion" translate="no" dir="ltr">DeviceMotion <span aria-hidden="true">↗</span></a></h4>
+      <p>指向、加速和设备旋转速度。</p><p class="sdk-note">加速计和陀螺仪的单独图像,还没有单一的动作和定向图片.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-gyroscope" data-item data-status="built" data-search="已实现 Gyroscope 设备的角度速度为三轴。 角速度以弧度每秒为单位,并有控制间隔. ffcrate-system → Gyroscope expo-sensors Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sensors</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/gyroscope" translate="no" dir="ltr">Gyroscope <span aria-hidden="true">↗</span></a></h4>
+      <p>设备的角度速度为三轴。</p><p class="sdk-note">角速度以弧度每秒为单位,并有控制间隔.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-haptics" data-item data-status="partial" data-search="部分实现 Haptics 系统触摸信号按压、选择和通知。 键入选择,点击,确认,警告和错误. ffcrate-system → Haptics expo-haptics Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-haptics</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/haptics" translate="no" dir="ltr">Haptics <span aria-hidden="true">↗</span></a></h4>
+      <p>系统触摸信号按压、选择和通知。</p><p class="sdk-note">键入选择,点击,确认,警告和错误.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-hinge" data-item data-status="partial" data-search="部分实现 Hinge 硬盘的角落。 与感应器一起在Android上的链角. ffcrate-system → Hinge expo-hinge Android Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-hinge</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/hinge" translate="no" dir="ltr">Hinge <span aria-hidden="true">↗</span></a></h4>
+      <p>硬盘的角落。</p><p class="sdk-note">与感应器一起在Android上的链角.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-keep-awake" data-item data-status="built" data-search="已实现 KeepAwake 屏幕保持在启动状态。 在本地平台和兼容的浏览器上屏蔽所有者对屏幕的睡眠. ffcrate-system → KeepAwake expo-keep-awake Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-keep-awake</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/keep-awake" translate="no" dir="ltr">KeepAwake <span aria-hidden="true">↗</span></a></h4>
+      <p>屏幕保持在启动状态。</p><p class="sdk-note">在本地平台和兼容的浏览器上屏蔽所有者对屏幕的睡眠.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-light-sensor" data-item data-status="partial" data-search="部分实现 LightSensor 根据设备传感器的照明。 用传感器在Android上进行照明. ffcrate-system → LightSensor expo-light-sensor Android Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-light-sensor</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/light-sensor" translate="no" dir="ltr">LightSensor <span aria-hidden="true">↗</span></a></h4>
+      <p>根据设备传感器的照明。</p><p class="sdk-note">用传感器在Android上进行照明.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-location" data-item data-status="partial" data-search="部分实现 Location 卫星和网络地质，背景更新和地质区。 在前地进行一次性的地貌定位和观测,具有超时,准确性和缓存年龄. ffcrate-system → Location expo-location Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-location</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/location" translate="no" dir="ltr">Location <span aria-hidden="true">↗</span></a></h4>
+      <p>卫星和网络地质，背景更新和地质区。</p><p class="sdk-note">在前地进行一次性的地貌定位和观测,具有超时,准确性和缓存年龄.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-location-next" data-item data-status="partial" data-search="部分实现 Location (next) 新一代 API 地理位置从当前指南。 地貌定位和前景观测,支持取决于主机. ffcrate-system → Location (next) expo-location-next API Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-location-next</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/location-next" translate="no" dir="ltr">Location (next) <span aria-hidden="true">↗</span></a></h4>
+      <p>新一代 API 地理位置从当前指南。</p><p class="sdk-note">地貌定位和前景观测,支持取决于主机.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-magnetometer" data-item data-status="partial" data-search="部分实现 Magnetometer 磁场的压力为三轴。 对支持的iOS和Android设备进行磁场射击. ffcrate-system → Magnetometer expo-sensors iOS Android. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sensors</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/magnetometer" translate="no" dir="ltr">Magnetometer <span aria-hidden="true">↗</span></a></h4>
+      <p>磁场的压力为三轴。</p><p class="sdk-note">对支持的iOS和Android设备进行磁场射击.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-maps" data-item data-status="partial" data-search="部分实现 Maps 地图、标志和地理设施的配置。 Web Mercator, 光栅瓦, 标记, 以及浏览区域管理. HTTPS 牌在本地主机上需要缓存功能 。 ffcrate-maps → Maps expo-maps Web Mercator, cache. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-maps</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/maps" translate="no" dir="ltr">Maps <span aria-hidden="true">↗</span></a></h4>
+      <p>地图、标志和地理设施的配置。</p><p class="sdk-note">Web Mercator, 光栅瓦, 标记, 以及浏览区域管理. HTTPS 牌在本地主机上需要缓存功能 。</p><a class="coverage-link" href="/api/rust/ffcrate_maps/">ffcrate-maps →</a></article><article class="sdk-card" id="expo-pedometer" data-item data-status="partial" data-search="部分实现 Pedometer 步骤和系统传感器的活动历史。 iOS和Android硬件柜台上的核心运动间隙. ffcrate-system → Pedometer expo-sensors Core Motion iOS Android. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sensors</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/pedometer" translate="no" dir="ltr">Pedometer <span aria-hidden="true">↗</span></a></h4>
+      <p>步骤和系统传感器的活动历史。</p><p class="sdk-note">iOS和Android硬件柜台上的核心运动间隙.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-sensors" data-item data-status="partial" data-search="部分实现 Sensors 通用访问传感器、订阅和测量间隔。 对加速度、旋转、磁场、照明和无障碍压力进行原生测量。 ffcrate-system → Sensors expo-sensors Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sensors</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/sensors" translate="no" dir="ltr">Sensors <span aria-hidden="true">↗</span></a></h4>
+      <p>通用访问传感器、订阅和测量间隔。</p><p class="sdk-note">对加速度、旋转、磁场、照明和无障碍压力进行原生测量。</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article></div></section><section class="sdk-section" id="sdk-platform" data-group><h3>平台服务和许可证<small>24</small></h3><div class="sdk-grid"><article class="sdk-card" id="expo-age-range" data-item data-status="partial" data-search="部分实现 AgeRange 通过系统性 API 的年龄范围确认。 在使用苹果年龄范围构建时,在iOS 26+上宣布年龄范围. ffcrate-system → AgeRange expo-age-range API. Declared Age Range iOS 26+ apple-age-range. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-age-range</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/age-range" translate="no" dir="ltr">AgeRange <span aria-hidden="true">↗</span></a></h4>
+      <p>通过系统性 API 的年龄范围确认。</p><p class="sdk-note">在使用苹果年龄范围构建时,在iOS 26+上宣布年龄范围.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-app-integrity" data-item data-status="partial" data-search="部分实现 AppIntegrity 应用程序和设备的认证。 关键,认证和批准 苹果App Attest. ffcrate-system → AppIntegrity expo-app-integrity Apple App Attest. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-app-integrity</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/app-integrity" translate="no" dir="ltr">AppIntegrity <span aria-hidden="true">↗</span></a></h4>
+      <p>应用程序和设备的认证。</p><p class="sdk-note">关键,认证和批准 苹果App Attest.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-app-intents" data-item data-status="partial" data-search="部分实现 AppIntents 应用程序与 Apple 系统的集成。 静态App Intents和Android快捷键中的Diplinc动作. ffcrate-app-intents → AppIntents expo-app-intents Apple. App Intents Android. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-app-intents</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/app-intents" translate="no" dir="ltr">AppIntents <span aria-hidden="true">↗</span></a></h4>
+      <p>应用程序与 Apple 系统的集成。</p><p class="sdk-note">静态App Intents和Android快捷键中的Diplinc动作.</p><a class="coverage-link" href="/api/rust/ffcrate_app_intents/">ffcrate-app-intents →</a></article><article class="sdk-card" id="expo-apple-authentication" data-item data-status="partial" data-search="部分实现 AppleAuthentication 通过 Sign In With Apple。 认证服务与验证状态. 工作签名和苹果ID分别进行验证. ffcrate-system → AppleAuthentication expo-apple-authentication Sign in with Apple. AuthenticationServices state. Apple ID Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-apple-authentication</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/apple-authentication" translate="no" dir="ltr">AppleAuthentication <span aria-hidden="true">↗</span></a></h4>
+      <p>通过 Sign In With Apple。</p><p class="sdk-note">认证服务与验证状态. 工作签名和苹果ID分别进行验证.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-auth-session" data-item data-status="partial" data-search="部分实现 AuthSession 通过浏览器授权并返回附件 URL。 外部浏览器,PKCE S256,状态,取消,重启后恢复. ffcrate-auth-session → AuthSession expo-auth-session URL. PKCE S256, state, Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-auth-session</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/auth-session" translate="no" dir="ltr">AuthSession <span aria-hidden="true">↗</span></a></h4>
+      <p>通过浏览器授权并返回附件 URL。</p><p class="sdk-note">外部浏览器,PKCE S256,状态,取消,重启后恢复.</p><a class="coverage-link" href="/api/rust/ffcrate_auth_session/">ffcrate-auth-session →</a></article><article class="sdk-card" id="expo-background-fetch" data-item data-status="partial" data-search="部分实现 BackgroundFetch 以前 API 定期背景更新。 移动系统调度器和桌面主机进程延迟运行. 流程和任务 BackgroundFetch expo-background-fetch API Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-background-fetch</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/background-fetch" translate="no" dir="ltr">BackgroundFetch <span aria-hidden="true">↗</span></a></h4>
+      <p>以前 API 定期背景更新。</p><p class="sdk-note">移动系统调度器和桌面主机进程延迟运行.</p><a class="coverage-link" href="/zh-hans/libraries/worklets/">流程和任务</a></article><article class="sdk-card" id="expo-background-task" data-item data-status="partial" data-search="部分实现 BackgroundTask 通过背景平台规划者延迟操作。 BGScheduller 和 JobScheduler 具有重复性和条件。 在一个桌面上, 工人与窗口一起住 。 流程和任务 BackgroundTask expo-background-task BGTaskScheduler JobScheduler desktop Worker Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-background-task</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/background-task" translate="no" dir="ltr">BackgroundTask <span aria-hidden="true">↗</span></a></h4>
+      <p>通过背景平台规划者延迟操作。</p><p class="sdk-note">BGScheduller 和 JobScheduler 具有重复性和条件。 在一个桌面上, 工人与窗口一起住 。</p><a class="coverage-link" href="/zh-hans/libraries/worklets/">流程和任务</a></article><article class="sdk-card" id="expo-calendar" data-item data-status="partial" data-search="部分实现 Calendar 系统日历、事件和提醒。 在移动OS上按时期和系统编辑器阅读事件. ffcrate-system → Calendar expo-calendar Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-calendar</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/calendar" translate="no" dir="ltr">Calendar <span aria-hidden="true">↗</span></a></h4>
+      <p>系统日历、事件和提醒。</p><p class="sdk-note">在移动OS上按时期和系统编辑器阅读事件.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-calendar-legacy" data-item data-status="reference" data-search="外部项目 Calendar (legacy) 以前的功能 API 日历。 Calendar (legacy) expo-calendar-legacy API Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-calendar-legacy</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/calendar-legacy" translate="no" dir="ltr">Calendar (legacy) <span aria-hidden="true">↗</span></a></h4>
+      <p>以前的功能 API 日历。</p></article><article class="sdk-card" id="expo-contacts" data-item data-status="partial" data-search="部分实现 Contacts 联系人、属性、组和地址簿的许可。 在移动OS上进行页面读取和系统形式的联系创建. ffcrate-system → Contacts expo-contacts Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-contacts</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/contacts" translate="no" dir="ltr">Contacts <span aria-hidden="true">↗</span></a></h4>
+      <p>联系人、属性、组和地址簿的许可。</p><p class="sdk-note">在移动OS上进行页面读取和系统形式的联系创建.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-contacts-legacy" data-item data-status="reference" data-search="外部项目 Contacts (legacy) 以前的功能性 API 联系人。 Contacts (legacy) expo-contacts-legacy API Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-contacts-legacy</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/contacts-legacy" translate="no" dir="ltr">Contacts (legacy) <span aria-hidden="true">↗</span></a></h4>
+      <p>以前的功能性 API 联系人。</p></article><article class="sdk-card" id="expo-intent-launcher" data-item data-status="partial" data-search="部分实现 IntentLauncher 启动平台 Android 通过 Intent。 输入了 Android 意向,并附加了字段和系统设置. ffcrate-system → IntentLauncher expo-intent-launcher Android Intent. Android Intent Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-intent-launcher</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/intent-launcher" translate="no" dir="ltr">IntentLauncher <span aria-hidden="true">↗</span></a></h4>
+      <p>启动平台 Android 通过 Intent。</p><p class="sdk-note">输入了 Android 意向,并附加了字段和系统设置.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-local-authentication" data-item data-status="built" data-search="已实现 LocalAuthentication 使用者用 OS 工具进行生物测量。 在苹果,Android和Windows上进行系统用户验证. ffcrate-local-auth → LocalAuthentication expo-local-authentication Apple, Android Windows. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-local-authentication</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/local-authentication" translate="no" dir="ltr">LocalAuthentication <span aria-hidden="true">↗</span></a></h4>
+      <p>使用者用 OS 工具进行生物测量。</p><p class="sdk-note">在苹果,Android和Windows上进行系统用户验证.</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-local-auth">ffcrate-local-auth →</a></article><article class="sdk-card" id="expo-localization" data-item data-status="partial" data-search="部分实现 Localization 位置、时间带、日历和设备格式化参数。 系统本地化,格式化,消息目录,以及文本方向. ffcrate-i18n → Localization expo-localization Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-localization</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/localization" translate="no" dir="ltr">Localization <span aria-hidden="true">↗</span></a></h4>
+      <p>位置、时间带、日历和设备格式化参数。</p><p class="sdk-note">系统本地化,格式化,消息目录,以及文本方向.</p><a class="coverage-link" href="/api/rust/ffcrate_i18n/">ffcrate-i18n →</a></article><article class="sdk-card" id="expo-mail-composer" data-item data-status="partial" data-search="部分实现 MailComposer 已完成的电子邮件编辑器。 苹果,Android和网络上的系统字母窗口. ffcrate-system → MailComposer expo-mail-composer Apple, Android Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-mail-composer</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/mail-composer" translate="no" dir="ltr">MailComposer <span aria-hidden="true">↗</span></a></h4>
+      <p>已完成的电子邮件编辑器。</p><p class="sdk-note">苹果,Android和网络上的系统字母窗口.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-notifications" data-item data-status="partial" data-search="部分实现 Notifications 安排通知和接收 push 消息。 系统发送,调度,APN和Web Push在支持的主机中. ffcrate-notifications → Notifications expo-notifications APNs Web Push Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-notifications</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/notifications" translate="no" dir="ltr">Notifications <span aria-hidden="true">↗</span></a></h4>
+      <p>安排通知和接收 push 消息。</p><p class="sdk-note">系统发送,调度,APN和Web Push在支持的主机中.</p><a class="coverage-link" href="/api/rust/ffcrate_notifications/">ffcrate-notifications →</a></article><article class="sdk-card" id="expo-print" data-item data-status="partial" data-search="部分实现 Print 系统打印和转换 HTML 到 PDF。 在本地主机上打印本地 PDF 。 ffcrate-print → Print expo-print HTML PDF. PDF Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-print</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/print" translate="no" dir="ltr">Print <span aria-hidden="true">↗</span></a></h4>
+      <p>系统打印和转换 HTML 到 PDF。</p><p class="sdk-note">在本地主机上打印本地 PDF 。</p><a class="coverage-link" href="/api/rust/ffcrate_print/">ffcrate-print →</a></article><article class="sdk-card" id="expo-screen-capture" data-item data-status="partial" data-search="部分实现 ScreenCapture 控制屏幕捕捉和照片事件。 保护Android和Windows,在现有的系统API内监视iOS和Android. ffcrate-system → ScreenCapture expo-screen-capture Android Windows, iOS Android API. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-screen-capture</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/screen-capture" translate="no" dir="ltr">ScreenCapture <span aria-hidden="true">↗</span></a></h4>
+      <p>控制屏幕捕捉和照片事件。</p><p class="sdk-note">保护Android和Windows,在现有的系统API内监视iOS和Android.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-sharing" data-item data-status="partial" data-search="部分实现 Sharing 系统选择应用程序，以交换文件和数据。 输入和发送文本、链接和文件。收件人的注册取决于操作系统和安装。 ffcrate-share → Sharing expo-sharing inbox Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sharing</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/sharing" translate="no" dir="ltr">Sharing <span aria-hidden="true">↗</span></a></h4>
+      <p>系统选择应用程序，以交换文件和数据。</p><p class="sdk-note">输入和发送文本、链接和文件。收件人的注册取决于操作系统和安装。</p><a class="coverage-link" href="/api/rust/ffcrate_share/">ffcrate-share →</a></article><article class="sdk-card" id="expo-sms" data-item data-status="partial" data-search="部分实现 SMS 打开 SMS 系统编辑器。 在iOS和Android的系统应用中编写短消息,并通过浏览器的链接. ffcrate-system → SMS expo-sms SMS. SMS iOS Android Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-sms</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/sms" translate="no" dir="ltr">SMS <span aria-hidden="true">↗</span></a></h4>
+      <p>打开 SMS 系统编辑器。</p><p class="sdk-note">在iOS和Android的系统应用中编写短消息,并通过浏览器的链接.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-storereview" data-item data-status="partial" data-search="部分实现 StoreReview 系统要求在商店中评估应用程序。 请求苹果系统窗口并前往Android上的商店页面. ffcrate-system → StoreReview expo-store-review Apple Android. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-store-review</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/storereview" translate="no" dir="ltr">StoreReview <span aria-hidden="true">↗</span></a></h4>
+      <p>系统要求在商店中评估应用程序。</p><p class="sdk-note">请求苹果系统窗口并前往Android上的商店页面.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-task-manager" data-item data-status="partial" data-search="部分实现 TaskManager 背景启动任务登记 APIExpo。 流和任务属于启动主机。 流程和任务 TaskManager expo-task-manager API Expo. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-task-manager</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/task-manager" translate="no" dir="ltr">TaskManager <span aria-hidden="true">↗</span></a></h4>
+      <p>背景启动任务登记 APIExpo。</p><p class="sdk-note">流和任务属于启动主机。</p><a class="coverage-link" href="/zh-hans/libraries/worklets/">流程和任务</a></article><article class="sdk-card" id="expo-tracking-transparency" data-item data-status="built" data-search="已实现 TrackingTransparency 请求 iOS 中的系统跟踪许可。 在iOS上读取状态和系统查询. ffcrate-system → TrackingTransparency expo-tracking-transparency iOS. iOS. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-tracking-transparency</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/tracking-transparency" translate="no" dir="ltr">TrackingTransparency <span aria-hidden="true">↗</span></a></h4>
+      <p>请求 iOS 中的系统跟踪许可。</p><p class="sdk-note">在iOS上读取状态和系统查询.</p><a class="coverage-link" href="/api/rust/ffcrate_system/">ffcrate-system →</a></article><article class="sdk-card" id="expo-webbrowser" data-item data-status="partial" data-search="部分实现 WebBrowser 内置的浏览器系统窗口和授权会议。 打开 URL 系统浏览器，然后返回深链接。 航行和深链 WebBrowser expo-web-browser URL deep link. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-web-browser</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/webbrowser" translate="no" dir="ltr">WebBrowser <span aria-hidden="true">↗</span></a></h4>
+      <p>内置的浏览器系统窗口和授权会议。</p><p class="sdk-note">打开 URL 系统浏览器，然后返回深链接。</p><a class="coverage-link" href="/zh-hans/libraries/routing/">航行和深链</a></article></div></section><section class="sdk-section" id="sdk-runtime" data-group><h3>核心、导航和供应<small>13</small></h3><div class="sdk-grid"><article class="sdk-card" id="expo-expo" data-item data-status="partial" data-search="部分实现 Expo 总包 Expo 和基本选项的入口点 SDK。 FFCrate内核,应用程序构建和平台主机. 核心 FFCrate → Expo expo Expo SDK. FFCrate, Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/expo" translate="no" dir="ltr">Expo <span aria-hidden="true">↗</span></a></h4>
+      <p>总包 Expo 和基本选项的入口点 SDK。</p><p class="sdk-note">FFCrate内核,应用程序构建和平台主机.</p><a class="coverage-link" href="/zh-hans/libraries/core/">核心 FFCrate →</a></article><article class="sdk-card" id="expo-application" data-item data-status="built" data-search="已实现 Application 包识别器、名称、版本和安装数据。 应用程序ID,名称,版本和构建编号. ffcrate-application → Application expo-application Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-application</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/application" translate="no" dir="ltr">Application <span aria-hidden="true">↗</span></a></h4>
+      <p>包识别器、名称、版本和安装数据。</p><p class="sdk-note">应用程序ID,名称,版本和构建编号.</p><a class="coverage-link" href="/api/rust/ffcrate_application/">ffcrate-application →</a></article><article class="sdk-card" id="expo-brownfield" data-item data-status="partial" data-search="部分实现 Brownfield 将屏幕 Expo 集成到现有原始应用程序中。 嵌入场景,UIKit和XCF框架/AAR包装. ffcrate-brownfield → Brownfield expo-brownfield Expo UIKit XCFramework/AAR. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-brownfield</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/brownfield" translate="no" dir="ltr">Brownfield <span aria-hidden="true">↗</span></a></h4>
+      <p>将屏幕 Expo 集成到现有原始应用程序中。</p><p class="sdk-note">嵌入场景,UIKit和XCF框架/AAR包装.</p><a class="coverage-link" href="/api/rust/ffcrate_brownfield/">ffcrate-brownfield →</a></article><article class="sdk-card" id="expo-build-properties" data-item data-status="partial" data-search="部分实现 BuildProperties 项目生成时使用的参数 iOS 和 Android。 SDK 设置和验证权限,App Groups和在宣言中的函数声明. ffcrate-build-properties → BuildProperties expo-build-properties iOS Android, SDK App Groups Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-build-properties</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/build-properties" translate="no" dir="ltr">BuildProperties <span aria-hidden="true">↗</span></a></h4>
+      <p>项目生成时使用的参数 iOS 和 Android。</p><p class="sdk-note">SDK 设置和验证权限,App Groups和在宣言中的函数声明.</p><a class="coverage-link" href="/api/rust/ffcrate_build_properties/">ffcrate-build-properties →</a></article><article class="sdk-card" id="expo-constants" data-item data-status="partial" data-search="部分实现 Constants 启动应用程序和数据环境的配置。 组装阶段的排版应用常数. ffcrate-constants → Constants expo-constants Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-constants</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/constants" translate="no" dir="ltr">Constants <span aria-hidden="true">↗</span></a></h4>
+      <p>启动应用程序和数据环境的配置。</p><p class="sdk-note">组装阶段的排版应用常数.</p><a class="coverage-link" href="/api/rust/ffcrate_constants/">ffcrate-constants →</a></article><article class="sdk-card" id="expo-dev-client" data-item data-status="partial" data-search="部分实现 DevClient 原始主机开发用于用户组装。 一个单独的 Debug-Host 与可替换的场景。 Fast Refresh → DevClient expo-dev-client Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-dev-client</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/dev-client" translate="no" dir="ltr">DevClient <span aria-hidden="true">↗</span></a></h4>
+      <p>原始主机开发用于用户组装。</p><p class="sdk-note">一个单独的 Debug-Host 与可替换的场景。</p><a class="coverage-link" href="/zh-hans/libraries/fast-refresh/">Fast Refresh →</a></article><article class="sdk-card" id="expo-dev-menu" data-item data-status="partial" data-search="部分实现 DevMenu 开发者工具菜单在应用程序内。 诊断面板和 Debug 工具。 DevTools → DevMenu expo-dev-menu debug. Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-dev-menu</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/dev-menu" translate="no" dir="ltr">DevMenu <span aria-hidden="true">↗</span></a></h4>
+      <p>开发者工具菜单在应用程序内。</p><p class="sdk-note">诊断面板和 Debug 工具。</p><a class="coverage-link" href="/zh-hans/libraries/devtools/">DevTools →</a></article><article class="sdk-card" id="expo-fingerprint" data-item data-status="partial" data-search="部分实现 Fingerprint 配置印刷，以检查原始组合的兼容性。 构建输入的打印,文件显示,以及构建之间的区别. ffcrate-fingerprint → Fingerprint expo-fingerprint Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-fingerprint</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/fingerprint" translate="no" dir="ltr">Fingerprint <span aria-hidden="true">↗</span></a></h4>
+      <p>配置印刷，以检查原始组合的兼容性。</p><p class="sdk-note">构建输入的打印,文件显示,以及构建之间的区别.</p><a class="coverage-link" href="/api/rust/ffcrate_fingerprint/">ffcrate-fingerprint →</a></article><article class="sdk-card" id="expo-linking" data-item data-status="built" data-search="已实现 Linking 创建和分析链接和处理 URL 在启动时。 直接深链接和应用程序 URL 图表。 航行和深链 Linking expo-linking URL deep links Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-linking</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/linking" translate="no" dir="ltr">Linking <span aria-hidden="true">↗</span></a></h4>
+      <p>创建和分析链接和处理 URL 在启动时。</p><p class="sdk-note">直接深链接和应用程序 URL 图表。</p><a class="coverage-link" href="/zh-hans/libraries/routing/">航行和深链</a></article><article class="sdk-card" id="expo-manifests" data-item data-status="partial" data-search="部分实现 Manifests 由下载器和更新所使用的数据发布。 签署的发行指数和代码包。 更新 OTA → Manifests expo-manifests Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-manifests</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/manifests" translate="no" dir="ltr">Manifests <span aria-hidden="true">↗</span></a></h4>
+      <p>由下载器和更新所使用的数据发布。</p><p class="sdk-note">签署的发行指数和代码包。</p><a class="coverage-link" href="/zh-hans/libraries/ota/">更新 OTA →</a></article><article class="sdk-card" id="expo-observe" data-item data-status="partial" data-search="部分实现 Observe 监测应用程序的行为和性能。 当地衡量尺度和业绩活动、检查和出口轨道。 DevTools → Observe expo-observe Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-observe</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/observe" translate="no" dir="ltr">Observe <span aria-hidden="true">↗</span></a></h4>
+      <p>监测应用程序的行为和性能。</p><p class="sdk-note">当地衡量尺度和业绩活动、检查和出口轨道。</p><a class="coverage-link" href="/zh-hans/libraries/devtools/">DevTools →</a></article><article class="sdk-card" id="expo-router" data-item data-status="built" data-search="已实现 Expo Router 文件路由、导航和深度链接。 文件路径、参数、历史、堆栈和受保护链接的队列。 航行和深链 Expo Router expo-router Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-router</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/router" translate="no" dir="ltr">Expo Router <span aria-hidden="true">↗</span></a></h4>
+      <p>文件路由、导航和深度链接。</p><p class="sdk-note">文件路径、参数、历史、堆栈和受保护链接的队列。</p><a class="coverage-link" href="/zh-hans/libraries/routing/">航行和深链</a></article><article class="sdk-card" id="expo-updates" data-item data-status="built" data-search="已实现 Updates 提供更新和版本兼容性规则。 签署完整包和新鲜版本的选择。 更新 OTA → Updates expo-updates Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">expo-updates</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/updates" translate="no" dir="ltr">Updates <span aria-hidden="true">↗</span></a></h4>
+      <p>提供更新和版本兼容性规则。</p><p class="sdk-note">签署完整包和新鲜版本的选择。</p><a class="coverage-link" href="/zh-hans/libraries/ota/">更新 OTA →</a></article></div></section><section class="sdk-section" id="sdk-third-party" data-group><h3>各方包 ExpoSDK<small>20</small></h3><div class="sdk-grid"><article class="sdk-card" id="expo-async-storage" data-item data-status="partial" data-search="部分实现 @react-native-async-storage/async-storage 地理无同步的关键和值存储库。 本地主机上的本地密钥存储。 存储 API 是同步的, 并使用输入值工作 。 ffcrate-storage → @react-native-async-storage/async-storage @react-native-async-storage/async-storage API Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@react-native-async-storage/async-storage</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/async-storage" translate="no" dir="ltr">@react-native-async-storage/async-storage <span aria-hidden="true">↗</span></a></h4>
+      <p>地理无同步的关键和值存储库。</p><p class="sdk-note">本地主机上的本地密钥存储。 存储 API 是同步的, 并使用输入值工作 。</p><a class="coverage-link" href="/zh-hans/libraries/storage-options/#ffcrate-storage">ffcrate-storage →</a></article><article class="sdk-card" id="expo-captureref" data-item data-status="reference" data-search="外部项目 react-native-view-shot 被描绘的形象。 react-native-view-shot react-native-view-shot Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-view-shot</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/captureRef" translate="no" dir="ltr">react-native-view-shot <span aria-hidden="true">↗</span></a></h4>
+      <p>被描绘的形象。</p></article><article class="sdk-card" id="expo-date-time-picker" data-item data-status="built" data-search="已实现 @react-native-community/datetimepicker 平台选择日期和时间。 日期、时间和范围字段与日历。 管理元素 → @react-native-community/datetimepicker @react-native-community/datetimepicker Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@react-native-community/datetimepicker</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/date-time-picker" translate="no" dir="ltr">@react-native-community/datetimepicker <span aria-hidden="true">↗</span></a></h4>
+      <p>平台选择日期和时间。</p><p class="sdk-note">日期、时间和范围字段与日历。</p><a class="coverage-link" href="/zh-hans/libraries/controls/">管理元素 →</a></article><article class="sdk-card" id="expo-flash-list" data-item data-status="built" data-search="已实现 @shopify/flash-list 虚拟化和重新使用列表行。 自己的虚拟化列表 编辑和列表 @shopify/flash-list @shopify/flash-list Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@shopify/flash-list</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/flash-list" translate="no" dir="ltr">@shopify/flash-list <span aria-hidden="true">↗</span></a></h4>
+      <p>虚拟化和重新使用列表行。</p><p class="sdk-note">自己的虚拟化列表</p><a class="coverage-link" href="/zh-hans/libraries/layout/">编辑和列表</a></article><article class="sdk-card" id="expo-gesture-handler" data-item data-status="built" data-search="已实现 react-native-gesture-handler 认识和组成原始动作。 识别器、阶段、限制和组成。 行程 react-native-gesture-handler react-native-gesture-handler Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-gesture-handler</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/gesture-handler" translate="no" dir="ltr">react-native-gesture-handler <span aria-hidden="true">↗</span></a></h4>
+      <p>认识和组成原始动作。</p><p class="sdk-note">识别器、阶段、限制和组成。</p><a class="coverage-link" href="/zh-hans/libraries/gestures/">行程</a></article><article class="sdk-card" id="expo-keyboard-controller" data-item data-status="partial" data-search="部分实现 react-native-keyboard-controller 键盘事件，动画和其领域的计算。 键盘StickyView和键盘ChatScrollView考虑到键盘运动. 管理元素 → react-native-keyboard-controller react-native-keyboard-controller KeyboardStickyView KeyboardChatScrollView Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-keyboard-controller</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/keyboard-controller" translate="no" dir="ltr">react-native-keyboard-controller <span aria-hidden="true">↗</span></a></h4>
+      <p>键盘事件，动画和其领域的计算。</p><p class="sdk-note">键盘StickyView和键盘ChatScrollView考虑到键盘运动.</p><a class="coverage-link" href="/zh-hans/libraries/controls/">管理元素 →</a></article><article class="sdk-card" id="expo-map-view" data-item data-status="partial" data-search="部分实现 react-native-maps 平台卡组件、标志和征税。 拥有带有瓦片和标记的光栅卡组件,提供者选择应用程序. ffcrate-maps → react-native-maps react-native-maps Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-maps</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/map-view" translate="no" dir="ltr">react-native-maps <span aria-hidden="true">↗</span></a></h4>
+      <p>平台卡组件、标志和征税。</p><p class="sdk-note">拥有带有瓦片和标记的光栅卡组件,提供者选择应用程序.</p><a class="coverage-link" href="/api/rust/ffcrate_maps/">ffcrate-maps →</a></article><article class="sdk-card" id="expo-masked-view" data-item data-status="reference" data-search="外部项目 @react-native-masked-view/masked-view 用面具绘制内容。 @react-native-masked-view/masked-view @react-native-masked-view/masked-view Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@react-native-masked-view/masked-view</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/masked-view" translate="no" dir="ltr">@react-native-masked-view/masked-view <span aria-hidden="true">↗</span></a></h4>
+      <p>用面具绘制内容。</p></article><article class="sdk-card" id="expo-netinfo" data-item data-status="partial" data-search="部分实现 @react-native-community/netinfo 网络连接和其参数的变化。 抓图和网络状态的订阅。 可用信息取决于主机 。 ffcrate-network → @react-native-community/netinfo @react-native-community/netinfo Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@react-native-community/netinfo</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/netinfo" translate="no" dir="ltr">@react-native-community/netinfo <span aria-hidden="true">↗</span></a></h4>
+      <p>网络连接和其参数的变化。</p><p class="sdk-note">抓图和网络状态的订阅。 可用信息取决于主机 。</p><a class="coverage-link" href="/api/rust/ffcrate_network/">ffcrate-network →</a></article><article class="sdk-card" id="expo-picker" data-item data-status="built" data-search="已实现 @react-native-picker/picker 系统选择一个建议的值。 带搜索功能的可自定义 Select。 管理元素 → @react-native-picker/picker @react-native-picker/picker Select, Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@react-native-picker/picker</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/picker" translate="no" dir="ltr">@react-native-picker/picker <span aria-hidden="true">↗</span></a></h4>
+      <p>系统选择一个建议的值。</p><p class="sdk-note">带搜索功能的可自定义 Select。</p><a class="coverage-link" href="/zh-hans/libraries/controls/">管理元素 →</a></article><article class="sdk-card" id="expo-reanimated" data-item data-status="partial" data-search="部分实现 react-native-reanimated 动画属性和计算在 UI 流。 过渡和动画属性. 流的工作通过 worklets 可用。 动画 → react-native-reanimated react-native-reanimated UI. worklets. Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-reanimated</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/reanimated" translate="no" dir="ltr">react-native-reanimated <span aria-hidden="true">↗</span></a></h4>
+      <p>动画属性和计算在 UI 流。</p><p class="sdk-note">过渡和动画属性. 流的工作通过 worklets 可用。</p><a class="coverage-link" href="/zh-hans/libraries/animation/">动画 →</a></article><article class="sdk-card" id="expo-safe-area-context" data-item data-status="built" data-search="已实现 react-native-safe-area-context 安全窗口和设备排放区域的尺寸。 系统缩进图和巢安全区核算图. ffcrate-safe-area → react-native-safe-area-context react-native-safe-area-context Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-safe-area-context</code>
+      <span class="status status-built"><i></i>已实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/safe-area-context" translate="no" dir="ltr">react-native-safe-area-context <span aria-hidden="true">↗</span></a></h4>
+      <p>安全窗口和设备排放区域的尺寸。</p><p class="sdk-note">系统缩进图和巢安全区核算图.</p><a class="coverage-link" href="/api/rust/ffcrate_safe_area/">ffcrate-safe-area →</a></article><article class="sdk-card" id="expo-screens" data-item data-status="partial" data-search="部分实现 react-native-screens 平台导航屏幕容器。 屏幕，屏幕和状态保存。 航行和深链 react-native-screens react-native-screens Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-screens</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/screens" translate="no" dir="ltr">react-native-screens <span aria-hidden="true">↗</span></a></h4>
+      <p>平台导航屏幕容器。</p><p class="sdk-note">屏幕，屏幕和状态保存。</p><a class="coverage-link" href="/zh-hans/libraries/routing/">航行和深链</a></article><article class="sdk-card" id="expo-segmented-control" data-item data-status="reference" data-search="外部项目 @react-native-segmented-control/segmented-control 共用组中的相互排除选项。 @react-native-segmented-control/segmented-control @react-native-segmented-control/segmented-control Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@react-native-segmented-control/segmented-control</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/segmented-control" translate="no" dir="ltr">@react-native-segmented-control/segmented-control <span aria-hidden="true">↗</span></a></h4>
+      <p>共用组中的相互排除选项。</p></article><article class="sdk-card" id="expo-skia" data-item data-status="partial" data-search="部分实现 @shopify/react-native-skia 直径和直径 Canvas。 自己的 CanvasAPI 和字体在系统界面上。 核心 FFCrate → @shopify/react-native-skia @shopify/react-native-skia Canvas. Canvas API Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@shopify/react-native-skia</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/skia" translate="no" dir="ltr">@shopify/react-native-skia <span aria-hidden="true">↗</span></a></h4>
+      <p>直径和直径 Canvas。</p><p class="sdk-note">自己的 CanvasAPI 和字体在系统界面上。</p><a class="coverage-link" href="/zh-hans/libraries/core/">核心 FFCrate →</a></article><article class="sdk-card" id="expo-slider" data-item data-status="reference" data-search="外部项目 @react-native-community/slider 通过按步行列的数字输入。 @react-native-community/slider @react-native-community/slider Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@react-native-community/slider</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/slider" translate="no" dir="ltr">@react-native-community/slider <span aria-hidden="true">↗</span></a></h4>
+      <p>通过按步行列的数字输入。</p></article><article class="sdk-card" id="expo-stripe" data-item data-status="reference" data-search="外部项目 @stripe/stripe-react-native 通过 Stripe 的原始形式接收付款。 @stripe/stripe-react-native @stripe/stripe-react-native Stripe. Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">@stripe/stripe-react-native</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/stripe" translate="no" dir="ltr">@stripe/stripe-react-native <span aria-hidden="true">↗</span></a></h4>
+      <p>通过 Stripe 的原始形式接收付款。</p></article><article class="sdk-card" id="expo-svg" data-item data-status="partial" data-search="部分实现 react-native-svg SVG - 地质和绘画元素。 输入字体 SVG 和发行字体. 网页接受 SVG 作为资源。 图标和 Icon Studio → react-native-svg react-native-svg SVG SVG Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-svg</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/svg" translate="no" dir="ltr">react-native-svg <span aria-hidden="true">↗</span></a></h4>
+      <p>SVG - 地质和绘画元素。</p><p class="sdk-note">输入字体 SVG 和发行字体. 网页接受 SVG 作为资源。</p><a class="coverage-link" href="/zh-hans/libraries/icon-font/">图标和 Icon Studio →</a></article><article class="sdk-card" id="expo-view-pager" data-item data-status="reference" data-search="外部项目 react-native-pager-view 带有行程的页面。 react-native-pager-view react-native-pager-view Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-pager-view</code>
+      <span class="status status-reference"><i></i>外部项目</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/view-pager" translate="no" dir="ltr">react-native-pager-view <span aria-hidden="true">↗</span></a></h4>
+      <p>带有行程的页面。</p></article><article class="sdk-card" id="expo-webview" data-item data-status="partial" data-search="部分实现 react-native-webview 通过平台的网页集成 WebView。 在本地主机和网络适配器中构建网页和消息. ffcrate-webview → react-native-webview react-native-webview WebView. Expo SDK Expo SDK">
+      <div class="sdk-card-head"><code dir="ltr">react-native-webview</code>
+      <span class="status status-partial"><i></i>部分实现</span></div>
+      <h4><a href="https://docs.expo.dev/versions/latest/sdk/webview" translate="no" dir="ltr">react-native-webview <span aria-hidden="true">↗</span></a></h4>
+      <p>通过平台的网页集成 WebView。</p><p class="sdk-note">在本地主机和网络适配器中构建网页和消息.</p><a class="coverage-link" href="/api/rust/ffcrate_webview/">ffcrate-webview →</a></article></div></section>
+  </section>
+  <p class="empty" data-empty hidden>请求的模块未找到。</p>
+  <p class="catalogue-more"><a class="text-link" href="/zh-hans/ecosystem/">生态系统地图</a></p>
+</main></div>
+    <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="/zh-hans/"><img src="/assets/mark.svg" width="23" height="23" alt="">FFCrate</a>
+      <span>项目文档</span><a href="/zh-hans/api/">Rust API</a><a href="/playground/">打开 Storybook ↗</a><a href="/llms.txt">llms.txt</a></div></footer>
+  </div>
+</div>
+<dialog id="site-search" class="search-dialog" aria-label="搜索文档">
+  <form method="dialog" class="search-head">
+    <label class="sr-only" for="site-query">搜索文档</label>
+    <input id="site-query" type="search" autocomplete="off" placeholder="组件、库或方法…" data-site-query dir="auto">
+    <button value="close" class="quiet" aria-label="关闭搜索">Esc</button>
+  </form>
+  <div class="search-results" data-search-results><p>输入名称或关键词。</p></div>
+</dialog><output class="sr-only" aria-live="polite" id="notification"></output>
+</body></html>

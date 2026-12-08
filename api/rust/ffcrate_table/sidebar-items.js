@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["RangeError"],"struct":["Column","Date","DateError","DateRange","Sort","Table"]};

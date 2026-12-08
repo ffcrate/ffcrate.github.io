@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["InstallProgress","PackageProgress"],"fn":["stage_offline","stage_offline_with_progress"],"struct":["Check","Config","InstallVolume","Offer","SourceProgress","SourceStatus","StagedUpdate","Updater","Version"],"trait":["Transport"]};

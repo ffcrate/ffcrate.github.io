@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Change","Detent","DismissReason","Mode"],"struct":["BottomSheet","State"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["COMPONENTS","RESET_ARGS","ROUTES","SET_ARG"],"fn":["control_slug","controls","from_path","live_controls","sample","update"],"mod":["examples","parameters"],"struct":["Component"]};

@@ -1,0 +1,512 @@
+# FFCrate
+
+> FFCrate SDK 0.9.0. A Rust application framework for macOS, Windows, iOS, Android and the web.
+
+Write interfaces in JSX with `ffcrate::view!`. Nest child tags and use literal classes for fixed styles. Use Rust for state, actions and host integration.
+
+Each Markdown page describes this version of the SDK and can be read on its own.
+
+## Migrate your existing app
+
+Start here when the user asks you to port an application to FFCrate.
+
+- [React Native → FFCrate migration instructions](https://ffcrate.github.io/agents/0.9.0/migrations/react-native.md): Start in the app's repository. Includes API mappings, examples and acceptance checks.
+
+## AI-assisted development
+
+- [CLI and MCP quick start](https://ffcrate.github.io/agents/0.9.0/index.md) for running Storybook and verifying the interface.
+- [Hook keys in generated code](https://ffcrate.github.io/agents/0.9.0/index.md#hook-keys-in-generated-code) for choosing and preserving explicit keys.
+- [JSON catalogue](https://ffcrate.github.io/agents/0.9.0/catalog.json) with identifiers, platforms, routes and API links.
+
+## Guides
+
+- [Build Night Signal](https://ffcrate.github.io/agents/0.9.0/guides/start.md): Build a music app with a searchable library, saved mixes and a player that keeps playing as you move between screens.
+- [Verify and ship Night Signal](https://ffcrate.github.io/agents/0.9.0/guides/ship.md): Run the UI tests, build the desktop executable and export the first screen to HTML.
+- [Build Field Notes](https://ffcrate.github.io/agents/0.9.0/guides/field-notes.md): Download a text file, restore a draft after closing the app and require an unlock before opening the draft.
+- [Run the first window](https://ffcrate.github.io/agents/0.9.0/guides/first-window.md): Open Night Signal and see how a Rust scene supplies the contents of a native window.
+- [Build a card from a mix](https://ffcrate.github.io/agents/0.9.0/guides/components.md): Use the same catalog record for a mix's title, cover and card key. Fit the covers to wide and narrow windows.
+- [Filter mixes by mood](https://ffcrate.github.io/agents/0.9.0/guides/actions.md): Send the selected mood from a custom button to the scene and show only the matching mixes.
+- [Add search to the library](https://ffcrate.github.io/agents/0.9.0/guides/search.md): Keep the query in screen state and filter by both the query and the selected mood.
+- [Open a mix and return to your search](https://ffcrate.github.io/agents/0.9.0/guides/navigation.md): Use a navigation stack for screen state and the mix ID to track which mixes are saved.
+- [Keep the player running between screens](https://ffcrate.github.io/agents/0.9.0/guides/playback.md): Control an audio player through the host, show its position and keep it mounted while the screens above it change.
+- [Test search, navigation and playback](https://ffcrate.github.io/agents/0.9.0/guides/verify.md): Run the scene with Testkit, then check sound and keyboard input in the running app.
+- [Build a desktop release](https://ffcrate.github.io/agents/0.9.0/guides/desktop-release.md): Build Night Signal with its covers and audio, then check the dependencies for your release target.
+- [Export the first screen to HTML](https://ffcrate.github.io/agents/0.9.0/guides/web-host.md): Render the same Rust scene to HTML and compare the file with a live session in the browser.
+- [Check the phone layout and native input](https://ffcrate.github.io/agents/0.9.0/guides/mobile-host.md): Try the compact player in the browser, then check system keyboard and navigation in the native Storybook.
+- [Download a file and verify its contents](https://ffcrate.github.io/agents/0.9.0/guides/network-request.md): Start an HTTP download from a button and display the file after the host verifies its digest.
+- [Save and restore a draft](https://ffcrate.github.io/agents/0.9.0/guides/session-files.md): Save an edited note to a file and read it back after a reload.
+- [Lock and unlock the workspace](https://ffcrate.github.io/agents/0.9.0/guides/local-access.md): Build a lock screen that checks the unlock result before allowing anyone to restore a draft.
+- [Scene architecture](https://ffcrate.github.io/agents/0.9.0/guides/architecture.md): See how a button press changes the scene, and give each value the lifetime its screen needs.
+- [Styles and themes](https://ffcrate.github.io/agents/0.9.0/guides/styling.md): Set spacing and color with checked utility classes, and pass values such as widths or selection state as Rust props.
+- [State and effects](https://ffcrate.github.io/agents/0.9.0/guides/hooks.md): Use the short hook forms inside `#[component]` for state, subscriptions and imperative access to a node or child component.
+- [Project structure](https://ffcrate.github.io/agents/0.9.0/guides/project-structure.md): Start with one Rust package. Split shared screens, business rules and platform entry points when they have separate uses.
+- [Compose SQLite queries](https://ffcrate.github.io/agents/0.9.0/guides/sqlite-queries.md): Build SQLite reads and writes from typed Rust expressions. Keep filters and queries as values, and pass them to the database when you need the result.
+- [Develop and verify a change](https://ffcrate.github.io/agents/0.9.0/guides/contribute.md): Show the changed behavior in Storybook, test the scene and run the affected host.
+- [Downloads](https://ffcrate.github.io/agents/0.9.0/guides/downloads.md): Download a ready-to-run Storybook build or add the FFCrate SDK to a Rust project.
+- [Web and static export](https://ffcrate.github.io/agents/0.9.0/guides/web.md): Render HTML on the server or at build time, then add a browser session if the page needs to respond to input.
+- [Releases and OTA](https://ffcrate.github.io/agents/0.9.0/guides/delivery.md): Choose a desktop package, sign it and test an update from the previous release.
+- [Migrate from React](https://ffcrate.github.io/agents/0.9.0/guides/migrate-react.md): Port a searchable list from React, then compare the old and new screens using the same records and actions.
+- [Develop with the local FFCrate agent](https://ffcrate.github.io/agents/0.9.0/guides/ai-development.md): Run, inspect, and verify FFCrate apps from CLI or MCP.
+
+## Migration to FFCrate
+
+- [React → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/react.md): Port one JSX screen and keep its state and navigation behavior visible in tests.
+- [Build a searchable product list](https://ffcrate.github.io/agents/0.9.0/migrations/react-product-filter.md): Follow Thinking in React. Start with product data, add a search field and filter by stock from the same source list.
+- [Flutter → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/flutter.md): Port a widget flow and check layout, focus and route state against the original Flutter app.
+- [Generate the next word pair](https://ffcrate.github.io/agents/0.9.0/migrations/flutter-word-pair.md): Port the Next button and name card from the first Flutter codelab. Inject the generator so both screens can use the same test pairs.
+- [Next.js → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/nextjs.md): Port one URL and keep track of which data comes from the server and which actions run in the browser.
+- [Render a grouped contact list](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-contact-sections.md): Both implementations receive the same sections and render an accessible heading followed by its contacts in one scroll view.
+- [Edit an order note](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-draft-form.md): Replace a controlled TextInput and Pressable with a labelled Field and a Button. Keep the draft and the last saved value separate.
+- [Keep a ticket selected in a virtual list](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-feed-list.md): Port a support queue from FlatList to FlashList and keep the selected ticket when the list is sorted or filtered.
+- [Load and render a movie list](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-fetch-movies.md): Load the film list from the networking tutorial. Both screens put the loading label in a JSX Suspense boundary. The child renders the list or the request error.
+- [Open an order from a deep link](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-order-deep-link.md): Keep the existing order URL, open it in a cold or running app and return to the orders list with Back.
+- [Translate text as you type](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-pizza-translator.md): Port the Pizza Translator from React Native's text input tutorial. Turn each nonempty word into 🍕 while keeping spaces.
+- [Archive a message with a swipe](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-swipe-to-archive.md): Port the horizontal gesture from Gesture Handler to GestureDetector and keep vertical scrolling and an explicit Archive button.
+- [Tailwind class compatibility](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-tailwind-classes.md): Look up Tailwind and NativeWind utility classes before copying them into an FFCrate view. Check spelling, layout, states and visual differences.
+- [Import saved drafts from AsyncStorage](https://ffcrate.github.io/agents/0.9.0/migrations/react-native-transfer-drafts.md): Preserve offline order notes across an app update and make a repeated import safe for drafts already edited in FFCrate.
+- [Electron → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/electron.md): Trace renderer requests through preload and IPC before moving the first window.
+- [Tauri → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/tauri.md): Choose which WebView content to retain and map the commands that cross into the Rust host.
+- [Angular → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/angular.md): Port a route with its forms and preserve the lifetime of the services supplied by its injector.
+- [Svelte / SvelteKit → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/svelte.md): Port state and derived values from Svelte, then check SvelteKit's route, form and load behavior.
+- [Swift / SwiftUI → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/swift.md): Translate SwiftUI state and bindings for one screen. Keep operating-system services behind explicit adapters.
+- [Filter favorite places](https://ffcrate.github.io/agents/0.9.0/migrations/swift-favorite-places.md): Port the Favorites only toggle from Apple's SwiftUI tutorial using your own place data.
+- [Nuxt → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/nuxt.md): Choose a Nuxt route and preserve its rendering mode, initial data and URL.
+- [Vue → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/vue.md): Move a Vue component's template, computed values and watchers into a scene and its subscriptions.
+- [Render a filtered list](https://ffcrate.github.io/agents/0.9.0/migrations/vue-filtered-list.md): Follow the Vue list-rendering guide. Pass in tasks, derive the completed subset and keep stable row keys.
+- [Expo → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/expo.md): Keep the route names and review each Expo module for a corresponding host capability and permission.
+- [Choose and preview a photo](https://ffcrate.github.io/agents/0.9.0/migrations/expo-pick-photo.md): Port the image picker exercise from Expo's official tutorial. Choose one photo and show it on the current screen.
+- [Ionic / Capacitor → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/ionic.md): Port one Ionic page and map its Capacitor plugin calls to supported device services.
+- [Dioxus → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/dioxus.md): Port an RSX component to JSX in Rust. Review signals, route matching and server functions separately.
+- [SolidJS → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/solidjs.md): Translate signals and their computed values into scene state. Test which updates affect each view.
+- [egui → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/egui.md): Move one immediate-mode panel to a scene with explicit actions and stable widget keys.
+- [iced → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/iced.md): Carry over messages and update logic. Replace the widget tree and map tasks and subscriptions to the host.
+- [Avalonia → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/avalonia.md): Translate XAML bindings and resource styles for a screen, then check the result on each desktop target.
+- [Slint → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/slint.md): Port a Slint component's properties, callbacks and list model into the Rust scene.
+- [Java / JVM → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/java.md): Replace one Swing view while keeping its model and work off the event dispatch thread.
+- [Kotlin / Android → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/kotlin.md): Port a Compose screen, keeping hoisted state and checking Android Back and IME behavior.
+- [Count glasses of water](https://ffcrate.github.io/agents/0.9.0/migrations/kotlin-water-counter.md): Port the water counter from State in Jetpack Compose. Exercise conditional text, a disabled button and restoration after rotation.
+- [.NET MAUI → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/maui.md): Port a Shell route while keeping its page parameters, commands and platform permissions.
+- [Kotlin Multiplatform → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/kotlin-multiplatform.md): Inventory common and platform source sets before moving the shared UI and keeping platform-specific services.
+- [WinUI / Windows App SDK → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/winui.md): Port one WinUI window or page. Keep Windows activation and packaging with the host.
+- [WPF → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/wpf.md): Port one XAML view and verify bindings, commands and validation against it.
+- [Qt / QML → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/qt.md): Save the model, sorting and selection behavior of one Qt view before rebuilding it in JSX.
+- [GTK → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/gtk.md): Port one GTK view and check its actions, keyboard focus and list selection.
+- [Objective-C → FFCrate](https://ffcrate.github.io/agents/0.9.0/migrations/objective-c.md): Port one UIKit controller's presentation and keep lifecycle callbacks with the native host.
+- [Transfer utility](https://ffcrate.github.io/agents/0.9.0/migrations/tool.md): Make a plan for the original workspace and assemble a pilot from supported JSX components.
+- [shadcn/ui](https://ffcrate.github.io/agents/0.9.0/migrations/library-shadcn.md): Packet registry and automatic import of UI components are not portable.
+- [Tauri commands / WebView](https://ffcrate.github.io/agents/0.9.0/migrations/library-tauri.md): Tauri capabilities and invoke ABI are not imported. Windows build WebView2 needs a supported system environment.
+- [Axios](https://ffcrate.github.io/agents/0.9.0/migrations/library-axios.md): ffcrate-http does not have a common API for Axios instances and interceptors.
+- [Playwright](https://ffcrate.github.io/agents/0.9.0/migrations/library-playwright.md): Playwright is appropriate as a development tool. Application packages do not depend on it.
+- [Material UI](https://ffcrate.github.io/agents/0.9.0/migrations/library-mui.md): Components are available for purpose, variants, MUI X package, virtualization and nested interactions are checked separately.
+- [Tailwind CSS](https://ffcrate.github.io/agents/0.9.0/migrations/library-tailwind.md): The framework does not disassemble Tailwind config and arbitrary CSS on native canvas.
+- [Storybook](https://ffcrate.github.io/agents/0.9.0/migrations/library-storybook.md): The controllers, decorators and addons from JS don't load. Take the history settings and Testkit instead.
+- [Vite](https://ffcrate.github.io/agents/0.9.0/migrations/library-vite.md): The Vite and JS HMR plug-ins only work on their own tree.
+- [Nuxt and Nitro](https://ffcrate.github.io/agents/0.9.0/migrations/library-nuxt.md): FFCrate SSR and static export are available, Nitro middleware and automatic serialization server state are not substituted.
+- [Zustand](https://ffcrate.github.io/agents/0.9.0/migrations/library-zustand.md): The serialization scheme, middleware and time source are determined by the application.
+- [React Router](https://ffcrate.github.io/agents/0.9.0/migrations/library-react-router.md): File routes and NavigationStack cover route matching and per-visit state. Port React Router loaders and actions into your data and server layer.
+- [TanStack Query](https://ffcrate.github.io/agents/0.9.0/migrations/library-tanstack-query.md): FFCrate supplies a resource cache and network state. The app supplies query deduplication, invalidation, retries and optimistic mutation rollback.
+- [React Hook Form](https://ffcrate.github.io/agents/0.9.0/migrations/library-react-hook-form.md): Controls and semantics are ready. The circuit engine, nested fields and automatic error mapping will require their own code.
+- [Zod](https://ffcrate.github.io/agents/0.9.0/migrations/library-zod.md): FFCrate does not include a common circuit engine or schema generation from Zod.
+- [Retrofit / OkHttp](https://ffcrate.github.io/agents/0.9.0/migrations/library-retrofit.md): Full Retrofit-like HTTP APIs and interceptors are not yet included in ffcrate-http.
+- [Alamofire](https://ffcrate.github.io/agents/0.9.0/migrations/library-alamofire.md): Interceptor and serialization requests remain the application API or Apple Bundle.
+- [Vuetify](https://ffcrate.github.io/agents/0.9.0/migrations/library-vuetify.md): Theme generator and the Material components behave differently, and you need pictures for each theme.
+- [Motion](https://ffcrate.github.io/agents/0.9.0/migrations/library-motion.md): The engine needs manual transfer of timings, measurements and MotionValue.
+- [AFNetworking](https://ffcrate.github.io/agents/0.9.0/migrations/library-afnetworking.md): The project is archived. When migrating the logic of transport, focus on the supported system binding.
+- [Lottie](https://ffcrate.github.io/agents/0.9.0/migrations/library-lottie.md): The renderer supports 2D shapes, gradients, masks, mattes, PNG images and exported text glyphs. Advanced After Effects effects, expressions and dotLottie state machines require an alternative. Check Lottie::unsupported and compare the rendered frames before shipping.
+- [SWR](https://ffcrate.github.io/agents/0.9.0/migrations/library-swr.md): Automatic SWR and mutate cache allocations are not included in the FFCrate.
+- [GSAP](https://ffcrate.github.io/agents/0.9.0/migrations/library-gsap.md): JS plugins GSAP and DOM scroll triggers require separate transfer.
+- [RxJS](https://ffcrate.github.io/agents/0.9.0/migrations/library-rxjs.md): Universal Observable library and RxJS schedulers are not available in FFCrate.
+- [TanStack Table](https://ffcrate.github.io/agents/0.9.0/migrations/library-tanstack-table.md): The ffcrate-table has filters and columns. Line trees, grouping and column pinning depend on the implementation of the screen.
+- [SDWebImage](https://ffcrate.github.io/agents/0.9.0/migrations/library-sdwebimage.md): Decoding formats, progressive image and animated images check on the target OS.
+- [Angular Material / CDK](https://ffcrate.github.io/agents/0.9.0/migrations/library-angular-material.md): CDK has headless primitives with their own specifics, and each complex combination is a separate story.
+- [React Navigation](https://ffcrate.github.io/agents/0.9.0/migrations/library-react-navigation.md): Drawer and native tabs, interactive transitions, and system stacks require separate interface implementations.
+- [Kingfisher](https://ffcrate.github.io/agents/0.9.0/migrations/library-kingfisher.md): ImageProcessor and prefetch are set up separately.
+- [VueUse](https://ffcrate.github.io/agents/0.9.0/migrations/library-vueuse.md): VueUse utilities are individually matched to a hook, system module, or proprietary code.
+- [SvelteKit](https://ffcrate.github.io/agents/0.9.0/migrations/library-sveltekit.md): SvelteKit load and server-action processing cannot be automatically substituted.
+- [SnapKit](https://ffcrate.github.io/agents/0.9.0/migrations/library-snapkit.md): For arbitrary restrictions between tree branches, explicit dimensional calculations or a native representation adapter will be needed.
+- [Apollo Client](https://ffcrate.github.io/agents/0.9.0/migrations/library-apollo-client.md): The ffcrate-network GraphQL feature checks the availability of the endpoint. It does not provide Apollo-like client, cache, or subscriptions.
+- [Radix Primitives](https://ffcrate.github.io/agents/0.9.0/migrations/library-radix.md): The patterns of FFCrate component parts are different. AsChild DOM attributes and Radix CSS selectors need to be replaced.
+- [React Testing Library](https://ffcrate.github.io/agents/0.9.0/migrations/library-react-testing-library.md): Testing Library DOM queries remain applicable to the web page. For a native host, use its semantic tree.
+- [Compose Multiplatform](https://ffcrate.github.io/agents/0.9.0/migrations/library-compose-multiplatform.md): Compose runtime, Skiko and Kotlin Native do not automatically integrate into Rust wood.
+- [wgpu](https://ffcrate.github.io/agents/0.9.0/migrations/library-wgpu.md): Neither the WGSL interface nor the WebGPU backend are included in the FFCrate.
+- [Dagger / Hilt](https://ffcrate.github.io/agents/0.9.0/migrations/library-hilt.md): The annotations and the Dagger graph are not automatically compiled for Rust.
+- [Vitest](https://ffcrate.github.io/agents/0.9.0/migrations/library-vitest.md): Fake timers and JS mock APIs are being replaced by fake Rust services. Browser E2E is being removed separately.
+- [Capacitor](https://ffcrate.github.io/agents/0.9.0/migrations/library-capacitor.md): Capacitor plugins and WebView bridge do not run in FFCrate.
+- [react-native-maps](https://ffcrate.github.io/agents/0.9.0/migrations/library-react-native-maps.md): There's a bitmap. Native MapKit/Google Maps objects, vector styles, routing and clustering are checked separately.
+- [The Composable Architecture](https://ffcrate.github.io/agents/0.9.0/migrations/library-swift-tca.md): TCA dependency overrides and macro observation must be matched to Services and images.
+- [Pinia](https://ffcrate.github.io/agents/0.9.0/migrations/library-pinia.md): Plugins Pinia and Vue devtools are not executed.
+- [electron-builder](https://ffcrate.github.io/agents/0.9.0/migrations/library-electron-builder.md): Electron target recipes, Linux and install hooks are not imported.
+- [Ktor Client](https://ffcrate.github.io/agents/0.9.0/migrations/library-ktor.md): There is no common equivalent of plugin pipeline and WebSocket API in ffcrate-http.
+- [PrimeVue](https://ffcrate.github.io/agents/0.9.0/migrations/library-primevue.md): For complex DataTable, separately check the string tree, loading pages from the server, and linking form fields.
+- [Kotlin Coroutines / Flow](https://ffcrate.github.io/agents/0.9.0/migrations/library-kotlin-flow.md): Selection of dispatcher, backpressure and structural cancellation are the adapter’s responsibilities.
+- [Dio](https://ffcrate.github.io/agents/0.9.0/migrations/library-dio.md): The current ffcrate-http is focused on HTTPS downloads and limited trial. There is no complete HTTP API with interceptor pipeline.
+- [Bloc / flutter_bloc](https://ffcrate.github.io/agents/0.9.0/migrations/library-flutter-bloc.md): Priority by event type and debounce must be defined in the appendix.
+- [Coil](https://ffcrate.github.io/agents/0.9.0/migrations/library-coil.md): Decoding depends on the host. Cache policies, formats and Compose-specific ImageLoader transfer selectively.
+- [VeeValidate](https://ffcrate.github.io/agents/0.9.0/migrations/library-vee-validate.md): Checks circuits and asynchronous responses are performed by the application model.
+- [Redux Toolkit / RTK Query](https://ffcrate.github.io/agents/0.9.0/migrations/library-redux-toolkit.md): FFCrate gives a model and subscriptions, middleware Redux and normalized server cache are implemented by the application.
+- [SQLite](https://ffcrate.github.io/agents/0.9.0/migrations/library-sqlite.md): SQLite flags and versions, extension support, and browser options depend on the host.
+- [React Native Reanimated](https://ffcrate.github.io/agents/0.9.0/migrations/library-reanimated.md): Port Reanimated worklets to Rust and reproduce any shared-value dependencies your animation uses. FFCrate uses its own animation and worker APIs.
+- [Swift Package Manager](https://ffcrate.github.io/agents/0.9.0/migrations/library-swift-package-manager.md): Swift packets are connected in the project's host bandwidth. There are no external runtime dependencies in the FFCrate release graph.
+- [Koin](https://ffcrate.github.io/agents/0.9.0/migrations/library-koin.md): Car scanning and container lifecycle Koin are not portable.
+- [MahApps.Metro](https://ffcrate.github.io/agents/0.9.0/migrations/library-mahapps.md): Platform-based visuals and the exact form of controls will require customization.
+- [Druid / Piet](https://ffcrate.github.io/agents/0.9.0/migrations/library-druid.md): Druid and specialty Piet backends are not included in the runtime.
+- [VisionCamera](https://ffcrate.github.io/agents/0.9.0/migrations/library-vision-camera.md): The set of codecs, barcode formats and device settings depend on the host. VisionCamera Frame Processor plugins and ML add-ons are transferred separately.
+- [FlutterFire / Firebase](https://ffcrate.github.io/agents/0.9.0/migrations/library-flutter-firebase.md): There is no dedicated Firebase SDK in the FFCrate, and support for a particular service depends on its official interface.
+- [Gorhom Bottom Sheet](https://ffcrate.github.io/agents/0.9.0/migrations/library-bottom-sheet.md): Complex interactions with nested gestures and non-standard snap points check separately.
+- [React Native Skia](https://ffcrate.github.io/agents/0.9.0/migrations/library-rn-skia.md): The full Skia API, SVG effects and cross-platform runtime shaders are not provided.
+- [WinUI / Windows App SDK](https://ffcrate.github.io/agents/0.9.0/migrations/library-winui.md): Windows system APIs use host bandaging. WinUI controls and XAML islands are not imported.
+- [ReactiveUI](https://ffcrate.github.io/agents/0.9.0/migrations/library-reactiveui.md): Rx schedulers and ReactiveUI computation chains are reproduced at the edge of a particular scenario.
+- [React Native MMKV](https://ffcrate.github.io/agents/0.9.0/migrations/library-mmkv.md): FFCrate storage supports mmap on native hosts. MMKV binary format is incompatible.
+- [NgRx](https://ffcrate.github.io/agents/0.9.0/migrations/library-ngrx.md): NgRx code generation, integration effects, and store devtools are not portable. Use DevTools FFCrate for stage state.
+- [NativeWind](https://ffcrate.github.io/agents/0.9.0/migrations/library-nativewind.md): JS runtime NativeWind and automatic conversion of CSS to native props are not compatible with FFCrate.
+- [react-native-svg](https://ffcrate.github.io/agents/0.9.0/migrations/library-react-native-svg.md): FFCrate does not import a full SVG scene graph on every native host.
+- [Riverpod](https://ffcrate.github.io/agents/0.9.0/migrations/library-riverpod.md): Provider graph and Riverpod co-generation are not automatically built.
+- [FlashList](https://ffcrate.github.io/agents/0.9.0/migrations/library-flashlist.md): Slots and processing algorithm of FlashList React elements are not portable.
+- [TanStack Virtual](https://ffcrate.github.io/agents/0.9.0/migrations/library-tanstack-virtual.md): If the original virtualizer measures arbitrary elements, transfer the rules of measurement and offset separately.
+- [JUnit](https://ffcrate.github.io/agents/0.9.0/migrations/library-junit.md): JVM test extensions and access to JDK are only used in previous modules.
+- [SQLDelight](https://ffcrate.github.io/agents/0.9.0/migrations/library-sqldelight.md): The generation of code from SQL and the observed Query driver are implemented separately.
+- [React Native Gesture Handler](https://ffcrate.github.io/agents/0.9.0/migrations/library-gesture-handler.md): The semantics of the combinations and the set of platform events are checked on each host. the JS code of the handlers is rewritten.
+- [Hibernate ORM](https://ffcrate.github.io/agents/0.9.0/migrations/library-hibernate.md): FFCrate does not have Hibernate mappings, ORM annotations, or persistence session.
+- [winit](https://ffcrate.github.io/agents/0.9.0/migrations/library-winit.md): Own FFCrate hosts have a narrower matrix of platforms.
+- [SkiaSharp](https://ffcrate.github.io/agents/0.9.0/migrations/library-skia-sharp.md): The rasterizer and SkiaSharp effects are not reused in Canvas FFCrate.
+- [Provider / ChangeNotifier](https://ffcrate.github.io/agents/0.9.0/migrations/library-flutter-provider.md): The semantics of inherited rebuild Flutter are different: Keep the desired behavior and measure updates in place.
+- [electron-store](https://ffcrate.github.io/agents/0.9.0/migrations/library-electron-store.md): The electron-store format and the onDidChange mechanism are not the same as the FFCrate Store.
+- [Vue Router](https://ffcrate.github.io/agents/0.9.0/migrations/library-vue-router.md): Download components and keep-alive Vue are replaced by screen identity management in NavigationStack.
+- [ngx-translate](https://ffcrate.github.io/agents/0.9.0/migrations/library-ngx-translate.md): Downloaders and handlers of missing translations transfer as an adapter contract.
+- [sqlite-net-pcl](https://ffcrate.github.io/agents/0.9.0/migrations/library-sqlite-net.md): Automatic generation of ORM requests and collection notifications is transferred to your repository layer.
+- [CommunityToolkit.Mvvm / Maui](https://ffcrate.github.io/agents/0.9.0/migrations/library-community-toolkit.md): Generators and XAML behavior toolkit do not run inside Rust.
+- [Keyboard Controller](https://ffcrate.github.io/agents/0.9.0/migrations/library-keyboard-controller.md): Consider the behavior of the keyboard of a particular OS and the host API version.
+- [React Native Render HTML](https://ffcrate.github.io/agents/0.9.0/migrations/library-native-html.md): The browser CSS model and custom renderers React Native registration are not automatically recreated.
+- [GStreamer](https://ffcrate.github.io/agents/0.9.0/migrations/library-gstreamer.md): FFCrate provides the surface and operations of the player. Connect the user decoders through a separate adapter.
+- [flutter_hooks](https://ffcrate.github.io/agents/0.9.0/migrations/library-flutter-hooks.md): It is not compatible with Dart hooks and ready-made controller hooks.
+- [JavaFX / OpenJFX](https://ffcrate.github.io/agents/0.9.0/migrations/library-javafx.md): FXML bootloader and JavaFX scene graph are not included in FFCrate.
+- [Drift](https://ffcrate.github.io/agents/0.9.0/migrations/library-drift.md): The automatic reactive query graph and browser database Drift are not included in ffcrate-db.
+- [AndroidX Media3](https://ffcrate.github.io/agents/0.9.0/migrations/library-media3.md): FFCrate uses a host system player. Media3 datasource/DRM/offline pipeline needs to be integrated separately.
+- [Decompose](https://ffcrate.github.io/agents/0.9.0/migrations/library-decompose.md): You need your own persistence model and lifecycle adapter. Decompose library doesn't run on FFCrate.
+- [react-native-safe-area-context](https://ffcrate.github.io/agents/0.9.0/migrations/library-safe-area.md): Distribution of indentations between system and own panels is determined by the application.
+- [Vue I18n](https://ffcrate.github.io/agents/0.9.0/migrations/library-vue-i18n.md): Message format and lazy language connectivity need to be aligned. ICU/plug-ins are not automatically imported.
+- [Jackson](https://ffcrate.github.io/agents/0.9.0/migrations/library-jackson.md): The server Jackson can be left behind the previous API. For Rust, explicitly select the serialization approach and its place in the build graph.
+- [gtk-rs](https://ffcrate.github.io/agents/0.9.0/migrations/library-gtk-rs.md): For native Linux, use an existing pilot host. The browser and supported native hosts can be assembled from a shared scene.
+- [Freezed](https://ffcrate.github.io/agents/0.9.0/migrations/library-freezed.md): The Dart generator and its JSON convention do not run inside Cargo.
+- [permission_handler](https://ffcrate.github.io/agents/0.9.0/migrations/library-flutter-permission-handler.md): Rights depend on the host and OS version. Check the system manifests you need.
+- [Sentry](https://ffcrate.github.io/agents/0.9.0/migrations/library-sentry.md): FFCrate has local diagnostics, and aggregation, symbolization, and tracing between services remain the external contour.
+- [GLib / GObject](https://ffcrate.github.io/agents/0.9.0/migrations/library-glib.md): The main GLib cycle remains in the GTK host. FFCrate relies on its own OS cycles.
+- [FluentAvalonia](https://ffcrate.github.io/agents/0.9.0/migrations/library-fluentavalonia.md): Use the FFCrate theme for a common interface and customize your own visual settings for the right platform.
+- [Solid Primitives](https://ffcrate.github.io/agents/0.9.0/migrations/library-solid-primitives.md): Sources linked to browser APIs, check by host and transfer separately.
+- [electron-log](https://ffcrate.github.io/agents/0.9.0/migrations/library-electron-log.md): The aggregation server and application logging contexts remain part of the application.
+- [svelte-i18n](https://ffcrate.github.io/agents/0.9.0/migrations/library-svelte-i18n.md): For complex messages, first match the original ICU syntax with the local directory formats.
+- [embedded-graphics](https://ffcrate.github.io/agents/0.9.0/migrations/library-embedded-graphics.md): The board and framebuffer require their own host.
+- [Solid Router](https://ffcrate.github.io/agents/0.9.0/migrations/library-solid-router.md): Fine-grain resource tracking and preloading Solid Router have their own semantics.
+- [Rive](https://ffcrate.github.io/agents/0.9.0/migrations/library-rive.md): Imports .riv and Rive editor/runtime integration are not available.
+- [Windows Community Toolkit](https://ffcrate.github.io/agents/0.9.0/migrations/library-winui-community-toolkit.md): Check each platform feature you use as part of your Windows host.
+- [iced_aw](https://ffcrate.github.io/agents/0.9.0/migrations/library-iced-aw.md): The widgets and the settings are different. Check the options separately.
+- [egui_plot](https://ffcrate.github.io/agents/0.9.0/migrations/library-egui-plot.md): Graphic types and GPU performance need to be compared to the user’s exact scenario.
+- [@ionic/storage](https://ffcrate.github.io/agents/0.9.0/migrations/library-ionic-storage.md): The binary format of the old driver depends on the platform. Check the copy of the data before switching.
+- [Qt Quick / QML](https://ffcrate.github.io/agents/0.9.0/migrations/library-qt-quick.md): QML interpreter and QWidget are not part of FFCrate.
+- [Qt Multimedia](https://ffcrate.github.io/agents/0.9.0/migrations/library-qt-multimedia.md): Access to Linux and third-party backend codecs are not supported in FFCrate's shared runtime.
+- [Expo FileSystem](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-file-system.md): The Web uses a browser model and save downloads. Local paths and SAF URIs behave differently.
+- [React Native Worklets](https://ffcrate.github.io/agents/0.9.0/migrations/library-worklets.md): The stream set and shared values depend on the host.JS code and captured objects are not imported.
+- [Expo SecureStore](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-secure-store.md): Keychain groups and Android aliases depend on the identity of the app. The browser does not promise the same security model.
+- [Expo Router](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-router.md): There are primitive routes. NativeTabs, guards, and some layout designs vary by API.
+- [Expo Notifications](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-notifications.md): Expo Push Service and its receipt API are not part of the FFCrate SDK. APNs and Web Push require a server configuration.
+- [Expo Updates / EAS Update](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-updates.md): EAS Update selects an update compatible with a runtime version. FFCrate desktop OTA installs a signed package. Define your rollout policy around package versions.
+- [Expo Image](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-image.md): BlurHash and decoding formats are available in different ways.
+- [Angular Router](https://ffcrate.github.io/agents/0.9.0/migrations/library-angular-router.md): Auto boot Angular Route modules and DI guards are not performed in Rust.
+- [Expo Camera](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-camera.md): The choice of recording modes and the camera depends on the OS, the device version and the available interface.
+- [Expo Location](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-location.md): Background geolocation, geofencing and geocoding require a separate module.
+- [Expo SQLite](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-sqlite.md): Browser SQL backend is not equivalent to native SQLite adapters. Separately solve web persistence.
+- [Expo TaskManager / BackgroundTask](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-task-manager.md): The decision to launch is made by the OS. There is no universal guarantee of interval or operation after forced termination.
+- [Expo AuthSession](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-auth-session.md): The provider and the exchange of the code for the token remain under the application contract.
+- [Tauri Dialog](https://ffcrate.github.io/agents/0.9.0/migrations/library-tauri-dialog.md): File access and system permissions depend on the platform.
+- [Tauri Updater](https://ffcrate.github.io/agents/0.9.0/migrations/library-tauri-updater.md): Manifestoes and signature schemes are different. Updating Linux requires an existing host.
+- [Expo Print](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-print.md): Universal HTML browser layout in PDF is not included in ffcrate-print.
+- [Tauri Shell / sidecars](https://ffcrate.github.io/agents/0.9.0/migrations/library-tauri-plugin-shell.md): There is no common plugin API commands and sidecar delivery compatible with Tauri in the FFCrate.
+- [Tauri Store](https://ffcrate.github.io/agents/0.9.0/migrations/library-tauri-store.md): Native Store FFCrate does not automatically read the JSON plugin.
+- [.NET MAUI Shell](https://ffcrate.github.io/agents/0.9.0/migrations/library-maui-shell.md): FFCrate does not create a native .NET MAUI Shell. Implement the panel template in Node.
+- [AndroidX Navigation](https://ffcrate.github.io/agents/0.9.0/migrations/library-jetpack-navigation.md): Predictive back and automatic serialization of savedStateHandle require verification and an adapter.
+- [AndroidX Paging](https://ffcrate.github.io/agents/0.9.0/migrations/library-android-paging.md): Virtualization is there. Paging orchestration, inter-question cancellation, and local database writing remain applied.
+- [AppKit](https://ffcrate.github.io/agents/0.9.0/migrations/library-appkit.md): Third-party NSView, document workflow, and AppKit bindings require binding.
+- [AVFoundation](https://ffcrate.github.io/agents/0.9.0/migrations/library-avfoundation.md): The timeline editor, long exports and full access to staff depend on the adapter.
+- [Combine](https://ffcrate.github.io/agents/0.9.0/migrations/library-combine.md): Combine is saved in Swift-bound or rewritten under contract.
+- [Core Data](https://ffcrate.github.io/agents/0.9.0/migrations/library-core-data.md): The internal SQLite Core Data file is not a public model format.
+- [Dioxus Fullstack](https://ffcrate.github.io/agents/0.9.0/migrations/library-dioxus-fullstack.md): The server_fn mechanism, automatic serialization and Dioxus server hooks are not imported.
+- [Dioxus Router](https://ffcrate.github.io/agents/0.9.0/migrations/library-dioxus-router.md): Dioxus routing tree and macro are not directly compatible with FFCrate.
+- [EAS Build / Submit / Workflows](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-build.md): Packaging and on-premises tools are available. Assemblage farm service, stock feed and release workflows are customized separately.
+- [eframe](https://ffcrate.github.io/agents/0.9.0/migrations/library-eframe.md): Glow and wgpu eframe modes do not connect as a backend of FFCrate.
+- [egui_extras](https://ffcrate.github.io/agents/0.9.0/migrations/library-egui-extras.md): Local SVG, TIFF and arbitrary image loaders check the capabilities of the host.
+- [Embedded Slint / embedded-graphics](https://ffcrate.github.io/agents/0.9.0/migrations/library-embedded.md): There is no ready-made BSP, HAL for boards, scheduler and display drivers in FFCrate.
+- [Expo Audio / Expo Video](https://ffcrate.github.io/agents/0.9.0/migrations/library-expo-av.md): Support for PiP, DRM, buffering, and formats depends on the host and source.
+- [flutter_test / integration_test](https://ffcrate.github.io/agents/0.9.0/migrations/library-flutter-test.md): Golden Flutter doesn't match bytes with any other renderer. You need an FFCrate benchmark.
+- [go_router](https://ffcrate.github.io/agents/0.9.0/migrations/library-go-router.md): Embedded shell-branches and their restoration should be expressed explicitly.
+- [iced Canvas](https://ffcrate.github.io/agents/0.9.0/migrations/library-iced-canvas.md): Its pipeline Iced and its paint backend remain incompatible with APIs.
+- [JDBC](https://ffcrate.github.io/agents/0.9.0/migrations/library-jdbc.md): ffcrate-db is SQLite, not a universal implementation of JDBC.
+- [Jetpack Compose](https://ffcrate.github.io/agents/0.9.0/migrations/library-jetpack-compose.md): AndroidView and built-in surfaces need a native adapter. Compose Runtime doesn't run.
+- [libadwaita](https://ffcrate.github.io/agents/0.9.0/migrations/library-libadwaita.md): GNOME appearance and specific libadwaita widgets require own design or GTK preservation.
+- [Metal](https://ffcrate.github.io/agents/0.9.0/migrations/library-metal.md): There is no common Metal shaders converter or stable full GPU API for all hosts.
+- [Microsoft Edge WebView2](https://ffcrate.github.io/agents/0.9.0/migrations/library-webview2.md): WebView2 uses the system environment on Windows. A full browser is not included in the FFCrate binary.
+- [Qt Graphs](https://ffcrate.github.io/agents/0.9.0/migrations/library-qt-graphs.md): For three-dimensional graphs and specialized Qt shaders, provide your own surface.
+- [Qt Model/View](https://ffcrate.github.io/agents/0.9.0/migrations/library-qt-model-view.md): ProxyModel and drag between models require their own rules.
+- [Qt SQL](https://ffcrate.github.io/agents/0.9.0/migrations/library-qt-sql.md): ffcrate-db does not replace the Qt SQL drivers PostgreSQL/MySQL/ODBC.
+- [React Server Components / Server Actions](https://ffcrate.github.io/agents/0.9.0/migrations/library-server-components.md): FFCrate SSR provides HTML and does not understand React Flight, Server Actions wire protocol, or ISR.
+- [Room](https://ffcrate.github.io/agents/0.9.0/migrations/library-room.md): Annotations generated by DAO and automatic InvalidationTracker are not imported.
+- [shared_preferences](https://ffcrate.github.io/agents/0.9.0/migrations/library-shared-preferences.md): The general format of the platform preferences is not directly compatible with the Store.
+- [Slint Interpreter](https://ffcrate.github.io/agents/0.9.0/migrations/library-slint-interpreter.md): FFCrate does not contain a declarative UI interpreter for user files.
+- [Slint Model / ModelRc](https://ffcrate.github.io/agents/0.9.0/migrations/library-slint-model.md): Slint ModelTracker point events and deferred models are manually rewritten.
+- [Swift Concurrency](https://ffcrate.github.io/agents/0.9.0/migrations/library-swift-concurrency.md): Actors and TaskGroup Swift are not executed in Rust. The semantics of each task is defined by the boundary.
+- [Swift Observation](https://ffcrate.github.io/agents/0.9.0/migrations/library-swift-observation.md): There is no automatic reading tracking from @Observable in Rust.
+- [SwiftData](https://ffcrate.github.io/agents/0.9.0/migrations/library-swiftdata.md): ORM, @Query and CloudKit sync need to be saved or developed separately.
+- [Swing / AWT](https://ffcrate.github.io/agents/0.9.0/migrations/library-swing.md): Swing L&F, AWT peer and pre-built Linux host are not portable.
+- [UIKit](https://ffcrate.github.io/agents/0.9.0/migrations/library-uikit.md): There is no ready-made automatic UIViewController wrapper for any project. UIKit API integration is saved by the application adapter.
+- [URLSession](https://ffcrate.github.io/agents/0.9.0/migrations/library-urlsession.md): FFCrate covers the download script. HTTP cookies/auth and custom session delegate are stored behind the bridge.
+- [Vercel Platform](https://ffcrate.github.io/agents/0.9.0/migrations/library-vercel.md): Vercel-specific SSR/edge runtime API and ISR remain in the existing backend.
+- [video_player](https://ffcrate.github.io/agents/0.9.0/migrations/library-flutter-video.md): System decoders, HLS, and format support depend on the host.
+- [Wayland / Linux desktop](https://ffcrate.github.io/agents/0.9.0/migrations/library-wayland.md): FFCrate has native hosts macOS/Windows/iOS/Android. Linux requires a separate backend.
+- [WorkManager](https://ffcrate.github.io/agents/0.9.0/migrations/library-workmanager.md): Chains and observable WorkInfo need an application owner and storage.
+
+## Libraries
+
+- [FFCrate core](https://ffcrate.github.io/agents/0.9.0/libraries/core.md): Build a scene from state, handle actions and render its tree on a native Canvas or in the browser DOM.
+- [Markup macros](https://ffcrate.github.io/agents/0.9.0/libraries/macros.md): Write a JSX tree in Rust. Check utility classes and route declarations at compile time.
+- [Layout and lists](https://ffcrate.github.io/agents/0.9.0/libraries/layout.md): Arrange children with flex or grid. Use scrolling and virtualized rows for long lists.
+- [Controls](https://ffcrate.github.io/agents/0.9.0/libraries/controls.md): Build forms with labeled fields, buttons, switches and searchable selection.
+- [Styling](https://ffcrate.github.io/agents/0.9.0/libraries/theme.md): Use color roles that follow the light or dark theme, plus utility classes for spacing, layout and state.
+- [Overlay layers](https://ffcrate.github.io/agents/0.9.0/libraries/layers.md): Anchor a popup or tooltip to a control, open a modal dialog or move mounted content into a portal.
+- [Tables](https://ffcrate.github.io/agents/0.9.0/libraries/table.md): Define columns with Rust types, sort the records, select rows and filter by an inclusive date range.
+- [Documents and Markdown](https://ffcrate.github.io/agents/0.9.0/libraries/rich-document.md): Edit styled text and inline images on native hosts. Import and export the supported Markdown syntax.
+- [Gestures](https://ffcrate.github.io/agents/0.9.0/libraries/gestures.md): Recognize taps, drags and multi-touch gestures. Combine recognizers and handle the phases your scene needs.
+- [Animations](https://ffcrate.github.io/agents/0.9.0/libraries/animation.md): Animate property changes and press feedback with shared timing and easing.
+- [Hooks](https://ffcrate.github.io/agents/0.9.0/libraries/hooks.md): Keep component state, run effects, read context and subscribe to external stores inside a scene.
+- [Navigation and deep links](https://ffcrate.github.io/agents/0.9.0/libraries/routing.md): Match a file-based route, preserve state when going back and open an app from a deep link.
+- [Threads and tasks](https://ffcrate.github.io/agents/0.9.0/libraries/worklets.md): Run work on named background workers and send progress, results or cancellation back to the scene.
+- [Desktop host](https://ffcrate.github.io/agents/0.9.0/libraries/desktop.md): Open native windows, provide a custom title bar and show controls in the menu bar or notification area.
+- [Web host](https://ffcrate.github.io/agents/0.9.0/libraries/web.md): Render semantic HTML, handle input with a Rust/Wasm session and serve public routes offline.
+- [DevTools](https://ffcrate.github.io/agents/0.9.0/libraries/devtools.md): Inspect the mounted tree, edit supported hook values and profile renders, memory and thread callback rates.
+- [Fast Refresh](https://ffcrate.github.io/agents/0.9.0/libraries/fast-refresh.md): Reload a compatible Rust scene in development while the native host keeps its state.
+- [Icons and Icon Studio](https://ffcrate.github.io/agents/0.9.0/libraries/icon-font.md): Convert SVG outlines to a TrueType font, compare glyphs with their SVGs and generate typed icon names.
+- [OTA updates](https://ffcrate.github.io/agents/0.9.0/libraries/ota.md): Check HTTPS mirrors and install the newest compatible release after verifying the package signature.
+- [Packager](https://ffcrate.github.io/agents/0.9.0/libraries/pack.md): Package an app as a portable archive, a small online installer or a complete offline installer.
+- [Storybook](https://ffcrate.github.io/agents/0.9.0/libraries/storybook.md): Try shared scenes in native and web hosts with editable controls and runnable JSX examples.
+- [Device preview](https://ffcrate.github.io/agents/0.9.0/libraries/preview.md): Test layout, input and safe areas in browser previews with macOS, Windows, iOS and Android profiles.
+
+## Components
+
+- [Column](https://ffcrate.github.io/agents/0.9.0/components/column.md): Stack children vertically and set one gap for the column.
+- [Row](https://ffcrate.github.io/agents/0.9.0/components/row.md): Place children side by side and align them across the row.
+- [Grid](https://ffcrate.github.io/agents/0.9.0/components/grid.md): Arrange content in a grid with fixed and proportional column widths.
+- [Stack](https://ffcrate.github.io/agents/0.9.0/components/stack.md): Place children above one another, such as a label on an image.
+- [Spacer](https://ffcrate.github.io/agents/0.9.0/components/spacer.md): Reserve a fixed space or let the spacer take the remaining space.
+- [ScrollView](https://ffcrate.github.io/agents/0.9.0/components/scroll-view.md): Scroll a group of children and keep the position while the container stays mounted.
+- [StickySidebar](https://ffcrate.github.io/agents/0.9.0/components/sticky-sidebar.md): Keep a sidebar aligned to the viewport edge while the surrounding content scrolls.
+- [FlashList](https://ffcrate.github.io/agents/0.9.0/components/flash-list.md): Render the visible portion of a long list from keyed FlashItem values.
+- [VirtualRows](https://ffcrate.github.io/agents/0.9.0/components/virtual-rows.md): Render the visible range of a fixed-height list with a custom row view.
+- [Table](https://ffcrate.github.io/agents/0.9.0/components/table.md): Show records in typed columns with sorting, row selection and a date range filter.
+- [Button](https://ffcrate.github.io/agents/0.9.0/components/button.md): Trigger an action with a labeled or icon button. Show a loading state while the action runs.
+- [ButtonGroup](https://ffcrate.github.io/agents/0.9.0/components/button-group.md): Join adjacent buttons visually while keeping their actions separate.
+- [Pressable](https://ffcrate.github.io/agents/0.9.0/components/pressable.md): Make custom content respond to presses and keyboard activation.
+- [Progress](https://ffcrate.github.io/agents/0.9.0/components/progress.md): Show how much work is complete, or indicate ongoing work with an unknown total.
+- [Skeleton](https://ffcrate.github.io/agents/0.9.0/components/skeleton.md): Reserve the space a piece of content will occupy while it loads.
+- [Disclosure](https://ffcrate.github.io/agents/0.9.0/components/disclosure.md): Expand or collapse a content section with a labeled toggle.
+- [Form](https://ffcrate.github.io/agents/0.9.0/components/form.md): Group fields and send their values in one submit action.
+- [Field](https://ffcrate.github.io/agents/0.9.0/components/field.md): Give an input a label, help text and a validation message.
+- [Input](https://ffcrate.github.io/agents/0.9.0/components/input.md): Edit one line of text and send changes to the scene.
+- [TextArea](https://ffcrate.github.io/agents/0.9.0/components/text-area.md): Edit several lines, grow the editor up to a limit and scroll longer text within it.
+- [Checkbox](https://ffcrate.github.io/agents/0.9.0/components/checkbox.md): Show a checked, unchecked or mixed state, as in a Select all control.
+- [Radio](https://ffcrate.github.io/agents/0.9.0/components/radio.md): Show one mutually exclusive choice in a group.
+- [RadioGroup](https://ffcrate.github.io/agents/0.9.0/components/radio-group.md): Keep one selection across a group of options and let arrow keys move between them.
+- [Switch](https://ffcrate.github.io/agents/0.9.0/components/switch.md): Turn a setting on or off and expose its current state.
+- [Select](https://ffcrate.github.io/agents/0.9.0/components/select.md): Search grouped options and select one or several with a customizable trigger.
+- [Text](https://ffcrate.github.io/agents/0.9.0/components/text.md): Show a label, paragraph or heading with the font and wrapping your layout needs.
+- [Image](https://ffcrate.github.io/agents/0.9.0/components/image.md): Fit an image into its frame and choose which region to show.
+- [Icon](https://ffcrate.github.io/agents/0.9.0/components/icon.md): Render a glyph from a typed icon set with your chosen size and color.
+- [RichDocument editor](https://ffcrate.github.io/agents/0.9.0/components/rich-editor.md): Edit formatted text and inline objects in a native text field.
+- [Markdown](https://ffcrate.github.io/agents/0.9.0/components/markdown.md): Convert supported Markdown blocks and inline formatting to and from RichDocument.
+- [Popup](https://ffcrate.github.io/agents/0.9.0/components/popup.md): Open a lightweight layer beside the control you use as an anchor.
+- [Popover](https://ffcrate.github.io/agents/0.9.0/components/popover.md): Show a panel with a heading and interactive content next to an anchor.
+- [Dialog](https://ffcrate.github.io/agents/0.9.0/components/dialog.md): Keep keyboard focus inside a modal and return it to the trigger when the dialog closes.
+- [Tooltip](https://ffcrate.github.io/agents/0.9.0/components/tooltip.md): Show a short hint when a control is hovered or receives keyboard focus.
+- [Portal](https://ffcrate.github.io/agents/0.9.0/components/portal.md): Move mounted content to a layer in the same window and retain its state with a stable GlobalId.
+- [Bottom Sheet](https://ffcrate.github.io/agents/0.9.0/components/bottom-sheet.md): Open a panel from the bottom with snap positions, scrollable content and keyboard handling.
+- [GestureDetector](https://ffcrate.github.io/agents/0.9.0/components/gesture-detector.md): Report phases of a tap, pan, pinch or other configured gesture to the scene.
+- [NavigationStack](https://ffcrate.github.io/agents/0.9.0/components/navigation-stack.md): Open a new screen and restore the previous screen's state when going back.
+- [Slot](https://ffcrate.github.io/agents/0.9.0/components/slot.md): Replace the current child screen while its surrounding layout and hooks stay mounted.
+- [Link](https://ffcrate.github.io/agents/0.9.0/components/link.md): Open a page or resource using the semantics of an HTML link.
+- [AppLink](https://ffcrate.github.io/agents/0.9.0/components/app-link.md): Validate a URI and pass it to the application registered to open it.
+- [ContextMenu](https://ffcrate.github.io/agents/0.9.0/components/context-menu.md): Open a menu beside the pointer. Keep a submenu open while the pointer moves toward it.
+- [TitleBar](https://ffcrate.github.io/agents/0.9.0/components/title-bar.md): Add a draggable title area to a window with custom chrome.
+- [WindowButton](https://ffcrate.github.io/agents/0.9.0/components/window-button.md): Close, minimize or toggle maximize from a custom title bar.
+- [MenuBarExtra](https://ffcrate.github.io/agents/0.9.0/components/menu-bar-extra.md): Open an app panel from the macOS menu bar or Windows notification area.
+- [Backdrop blur](https://ffcrate.github.io/agents/0.9.0/components/backdrop-blur.md): Blur the content behind a translucent panel.
+- [Palette](https://ffcrate.github.io/agents/0.9.0/components/palette.md): Choose a color scale or a semantic role that follows the current theme.
+
+## Cargo packages
+
+- [ffcrate](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate.md): Core, components, hosts and public modules
+- [ffcrate-android-bridge](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-android-bridge.md): Internal bridge to Android system services
+- [ffcrate-app-intents](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-app-intents.md): Application actions from system interfaces
+- [ffcrate-application](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-application.md): Application identifier, version and build
+- [ffcrate-assets](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-assets.md): Local and remote resources
+- [ffcrate-audio](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-audio.md): Audio playback and recording
+- [ffcrate-auth-session](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-auth-session.md): Authorization through the browser
+- [ffcrate-blob](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-blob.md): Binary data and slices
+- [ffcrate-bottom-sheet](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-bottom-sheet.md): Draggable, keyboard-aware bottom sheets for FFCrate
+- [ffcrate-brownfield](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-brownfield.md): Embedding in another application
+- [ffcrate-build-properties](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-build-properties.md): Native assembly parameters
+- [ffcrate-cache](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-cache.md): Disc and Decoded LRU Cash
+- [ffcrate-charts](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-charts.md): Graphs, data series and interactive tips
+- [ffcrate-constants](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-constants.md): Application constants during assembly
+- [ffcrate-crypto](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-crypto.md): SHA-256, HMAC, HKDF and Random OS Bytes
+- [ffcrate-db](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-db.md): Composable queries and SQLite driver
+- [ffcrate-diagnostics](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-diagnostics.md): Local logs and application exit reports
+- [ffcrate-dimensions](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-dimensions.md): Window sizes and pictures of the work area
+- [ffcrate-dnd](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-dnd.md): Moving and exchanging elements over stable keys
+- [ffcrate-field-notes](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-field-notes.md): Network, browser files and a local access flow for the FFCrate guides
+- [ffcrate-files](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-files.md): Files, catalogues and applications
+- [ffcrate-fingerprint](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-fingerprint.md): Footprint of assembly inputs and list of changes
+- [ffcrate-gallery](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-gallery.md): Native desktop Storybook app
+- [ffcrate-gallery-live-scene](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-gallery-live-scene.md): Loadable Storybook scene for Fast Refresh
+- [ffcrate-gallery-scene](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-gallery-scene.md): General scenarios Storybook
+- [ffcrate-graphics](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-graphics.md): Drawing and graphic primitives
+- [ffcrate-html](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-html.md): HTML parsing and document projection into FFCrate tree
+- [ffcrate-http](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-http.md): System HTTP transport and streaming boot
+- [ffcrate-i18n](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-i18n.md): Locales, message catalogs, and formatting
+- [ffcrate-icon-font](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-icon-font.md): Reading SVG, philosophy generation and glif advertising
+- [ffcrate-image](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-image.md): Pixel Conversions and PNG Exports
+- [ffcrate-live-transcription](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-live-transcription.md): Live transcription during recording
+- [ffcrate-local-auth](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-local-auth.md): System verification of the user
+- [ffcrate-macros](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-macros.md): Markup, utility classes, hooks and file routes
+- [ffcrate-maps](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-maps.md): Projection, tiles and map markers
+- [ffcrate-mask](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-mask.md): Masks and formatting of user input
+- [ffcrate-media](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-media.md): Camera, Live Photos and Image Transformations
+- [ffcrate-media-library](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-media-library.md): Local albums and system media
+- [ffcrate-media-stream](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-media-stream.md): Shared camera, display, PCM and recording requests across FFCrate hosts
+- [ffcrate-mobile-storybook](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-mobile-storybook.md): Native Storybook for iOS and Android
+- [ffcrate-network](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-network.md): Network status and endpoint verification
+- [ffcrate-night-signal](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-night-signal.md): A listening-room app for the FFCrate guides
+- [ffcrate-notifications](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-notifications.md): System Notifications and Web Push
+- [ffcrate-order-desk](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-order-desk.md): Runnable checkpoints for the FFCrate guides
+- [ffcrate-orientation](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-orientation.md): Screen and device orientation
+- [ffcrate-pack](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-pack.md): App packaging and installer settings
+- [ffcrate-pdf](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-pdf.md): Reading and rendering PDF pages
+- [ffcrate-phone](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-phone.md): Country data and formatting of telephone numbers
+- [ffcrate-pickers](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-pickers.md): Document and photo pickers
+- [ffcrate-playback](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-playback.md): Shared audio and video playback protocol
+- [ffcrate-preview](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-preview.md): Canvas-host scenes and device profiles
+- [ffcrate-print](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-print.md): System printing
+- [ffcrate-safe-area](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-safe-area.md): Safe window areas and nested indentations
+- [ffcrate-secrets](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-secrets.md): Accounting data in the system storage
+- [ffcrate-shaders](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-shaders.md): Materials and Native Metal Renderer
+- [ffcrate-share](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-share.md): System menu and incoming public access data
+- [ffcrate-snapshot](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-snapshot.md): Picture of the component
+- [ffcrate-speech](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-speech.md): Systems synthesis and speech recognition
+- [ffcrate-storage](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-storage.md): Synchronic mmap key and value storage
+- [ffcrate-system](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-system.md): Device status, system requests and permissions
+- [ffcrate-table](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-table.md): Columns, tables and calendar dates
+- [ffcrate-temporal](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-temporal.md): Typed dates, times and ranges
+- [ffcrate-testkit](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-testkit.md): Deterministic tests for scenes, input, and the accessibility tree
+- [ffcrate-transfer](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-transfer.md): Resumable downloads with integrity checks
+- [ffcrate-video](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-video.md): Video playback and shots
+- [ffcrate-web-storybook](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-web-storybook.md): HTML, resources and export of web catalogs
+- [ffcrate-webrtc](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-webrtc.md): Optional FFCrate WebRTC peer connections, data channels and ICE controls
+- [ffcrate-webview](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-webview.md): Built-in web pages and messages
+- [ffcrate-widgets](https://ffcrate.github.io/agents/0.9.0/libraries/ffcrate-widgets.md): System widgets and their data
+
+## Storybook
+
+- [Overview](https://ffcrate.github.io/agents/0.9.0/stories/overview.md): Explore the shared components and try their interactions.
+- [Gestures](https://ffcrate.github.io/agents/0.9.0/stories/gestures.md): Try taps, a constrained pan and simultaneous two-finger transforms.
+- [Layout](https://ffcrate.github.io/agents/0.9.0/stories/layout.md): Switch View between flex and grid using props or compiled classes.
+- [Lists](https://ffcrate.github.io/agents/0.9.0/stories/lists.md): Try fixed-height rows, content padding and horizontal scroll fades.
+- [Project draft](https://ffcrate.github.io/agents/0.9.0/stories/form.md): Prepare a handoff note and select the title through a child handle.
+- [Media](https://ffcrate.github.io/agents/0.9.0/stories/media.md): Try image fit and compare the custom typeface.
+- [Windows](https://ffcrate.github.io/agents/0.9.0/stories/windows.md): Open a second window or toggle fullscreen.
+- [Rich text](https://ffcrate.github.io/agents/0.9.0/stories/rich-text.md): Style selected text, paste an image, or edit its crop and fit.
+- [Desktop](https://ffcrate.github.io/agents/0.9.0/stories/desktop.md): Context menus, backdrop blur, custom windows and a menu bar extra.
+- [Updates](https://ffcrate.github.io/agents/0.9.0/stories/updates.md): Verify and stage a complete application package from multiple sources.
+- [Icon Studio](https://ffcrate.github.io/agents/0.9.0/stories/icon-studio.md): Compare artwork with the glyph and export a typed Rust icon set.
+- [Colors](https://ffcrate.github.io/agents/0.9.0/stories/colors.md): Browse the fixed shades of the FFCrate palette.
+- [Shaders](https://ffcrate.github.io/agents/0.9.0/stories/shaders.md): Try interactive shader buttons and animated materials for native surfaces.
+- [Semantic tokens](https://ffcrate.github.io/agents/0.9.0/stories/semantic-tokens.md): See the palette shade each role uses in light and dark themes.
+- [Orders](https://ffcrate.github.io/agents/0.9.0/stories/navigation.md): Open an order and return to the draft you left in the list.
+- [Markdown](https://ffcrate.github.io/agents/0.9.0/stories/markdown.md): Import Markdown into a rich document and export the edited document.
+- [Counter](https://ffcrate.github.io/agents/0.9.0/stories/counter.md): A stateful component with Rust actions and a memoized preview.
+- [Hooks](https://ffcrate.github.io/agents/0.9.0/stories/hooks.md): Inspect typed context and the snapshot of an external store.
+- [Deep links](https://ffcrate.github.io/agents/0.9.0/stories/deep-links.md): Return to the app from a browser using a custom URL.
+- [Thread load](https://ffcrate.github.io/agents/0.9.0/stories/thread-load.md): Run two CPU-bound threads alongside the UI and watch their progress and callback rates.
+- [Diagnostics](https://ffcrate.github.io/agents/0.9.0/stories/diagnostics.md): Inspect performance, runtime failures and warnings from the view tree.
+- [Controls](https://ffcrate.github.io/agents/0.9.0/stories/controls.md): Compare touch targets, progress, icon sets and form controls.
+- [Worklets](https://ffcrate.github.io/agents/0.9.0/stories/worklets.md): Create, schedule and stop a background thread.
+- [Layers and portals](https://ffcrate.github.io/agents/0.9.0/stories/layers.md): Open a window layer or move a mounted editor between parents.
+- [Activity table](https://ffcrate.github.io/agents/0.9.0/stories/table.md): Explore a virtualized activity table with an inclusive date filter.
+- [Safe area](https://ffcrate.github.io/agents/0.9.0/stories/safe-area.md): Compare the window's system insets with the insets still needed at the content root.
+- [Select](https://ffcrate.github.io/agents/0.9.0/stories/select.md): Choose an access level or search and select several projects.
+- [Sticky sidebar](https://ffcrate.github.io/agents/0.9.0/stories/sticky-sidebar.md): Keep a long filter panel within reach while browsing a activity log.
+- [Nested file layouts](https://ffcrate.github.io/agents/0.9.0/stories/file-layouts.md): Enter a draft, scroll the workspace log, and open Reports.
+- [Animation](https://ffcrate.github.io/agents/0.9.0/stories/animation.md): Try lifecycle and layout effects, animated values, and the drawing of an SVG outline.
+- [Data loading](https://ffcrate.github.io/agents/0.9.0/stories/data-loading.md): Try a typed Suspense boundary and swap its data adapter.
+- [Adaptive layout](https://ffcrate.github.io/agents/0.9.0/stories/adaptive-layout.md): Use the cover actions, then scroll the activity sheet up to the header.
+- [Media panel](https://ffcrate.github.io/agents/0.9.0/stories/media-panel.md): Dock a player, expand it above the app, or open a conference. Rotate the simulated display to test fullscreen.
+- [Date and time](https://ffcrate.github.io/agents/0.9.0/stories/date-and-time.md): Pick a date, time or event start inline or in a dialog.
+- [Charts](https://ffcrate.github.io/agents/0.9.0/stories/charts.md): Explore activity, quality and analytical charts with interactive legends and data export.
+- [Notifications](https://ffcrate.github.io/agents/0.9.0/stories/notifications.md): Try in-app toast banners and system notifications in the same Storybook.
+- [System services](https://ffcrate.github.io/agents/0.9.0/stories/system-services.md): Try the host's device APIs, media, private storage and map projection.
+- [Form groups and tabs](https://ffcrate.github.io/agents/0.9.0/stories/widgets.md): Connected controls, confirmation codes, expandable panels and status labels.
+- [File drop and previews](https://ffcrate.github.io/agents/0.9.0/stories/files.md): Choose or drop local documents and photos.
+- [Input masks](https://ffcrate.github.io/agents/0.9.0/stories/input-masks.md): Format batch codes, dates and times while typing or pasting.
+- [Phone input](https://ffcrate.github.io/agents/0.9.0/stories/phone-input.md): Enter a phone number with a country code and search regions.
+- [Chat composer](https://ffcrate.github.io/agents/0.9.0/stories/chat-composer.md): Scroll the conversation, then open the keyboard or grow the message field.
+- [Drag & drop](https://ffcrate.github.io/agents/0.9.0/stories/drag-and-drop.md): Swap two task cards or move one through the queue.
+- [HTML and WebView](https://ffcrate.github.io/agents/0.9.0/stories/html-content.md): Read a native HTML document and open an embedded page.
+- [Context preview](https://ffcrate.github.io/agents/0.9.0/stories/context-preview.md): Hold or right-click a card to see its preview and reactions.
+- [Kanban](https://ffcrate.github.io/agents/0.9.0/stories/kanban.md): Move task cards between columns, including an empty column.
+- [Hero images](https://ffcrate.github.io/agents/0.9.0/stories/hero-images.md): Open a cropped thumbnail and watch the same image travel into the viewer.
+- [Files and transfers](https://ffcrate.github.io/agents/0.9.0/stories/files-and-transfers.md): Receive a PDF and resume a verified download from its saved checkpoint.
+- [Speech](https://ffcrate.github.io/agents/0.9.0/stories/speech.md): Install a local speech model, dictate a message and try system synthesis.
+- [Graphics surfaces](https://ffcrate.github.io/agents/0.9.0/stories/graphics-surfaces.md): Glass, a color mesh, and a live GPU surface.
+- [Live transcription](https://ffcrate.github.io/agents/0.9.0/stories/live-transcription.md): Record a voice message and see the words as you speak.
+- [Button](https://ffcrate.github.io/agents/0.9.0/stories/components-button.md): Change a button’s label, variants, states and appearance.
+- [ButtonGroup](https://ffcrate.github.io/agents/0.9.0/stories/components-button-group.md): Compare adjacent buttons with a shared size, variant and state.
+- [Pressable](https://ffcrate.github.io/agents/0.9.0/stories/components-pressable.md): Try a custom press target and ripple.
+- [Progress](https://ffcrate.github.io/agents/0.9.0/stories/components-progress.md): Adjust progress, loading and indeterminate animation.
+- [Skeleton](https://ffcrate.github.io/agents/0.9.0/stories/components-skeleton.md): Compare placeholders with a loaded report.
+- [Disclosure](https://ffcrate.github.io/agents/0.9.0/stories/components-disclosure.md): Expand or collapse an inline region.
+- [Form](https://ffcrate.github.io/agents/0.9.0/stories/components-form.md): Try submissions with a configurable input.
+- [Field](https://ffcrate.github.io/agents/0.9.0/stories/components-field.md): Edit the caption, value, validation and help text.
+- [Input](https://ffcrate.github.io/agents/0.9.0/stories/components-input.md): Try a single-line input in editable, invalid and read-only states.
+- [TextArea](https://ffcrate.github.io/agents/0.9.0/stories/components-text-area.md): Try multiline input and validation.
+- [Checkbox](https://ffcrate.github.io/agents/0.9.0/stories/components-checkbox.md): Preview checked, unchecked and mixed selection.
+- [Radio](https://ffcrate.github.io/agents/0.9.0/stories/components-radio.md): Compare selected and disabled states.
+- [RadioGroup](https://ffcrate.github.io/agents/0.9.0/stories/components-radio-group.md): Change the selected item or disable the group.
+- [Switch](https://ffcrate.github.io/agents/0.9.0/stories/components-switch.md): Compare on, off and disabled switches.
+- [Select](https://ffcrate.github.io/agents/0.9.0/stories/components-select.md): Try search, clearing and multiple selection.
+- [Column](https://ffcrate.github.io/agents/0.9.0/stories/components-column.md): Explore vertical flow, gaps and alignment.
+- [Row](https://ffcrate.github.io/agents/0.9.0/stories/components-row.md): Explore horizontal flow, gaps and alignment.
+- [Grid](https://ffcrate.github.io/agents/0.9.0/stories/components-grid.md): Adjust the number of grid tracks and the gap.
+- [Stack](https://ffcrate.github.io/agents/0.9.0/stories/components-stack.md): Change the offset between overlapping children.
+- [Spacer](https://ffcrate.github.io/agents/0.9.0/stories/components-spacer.md): Adjust the space between neighbouring views.
+- [ScrollView](https://ffcrate.github.io/agents/0.9.0/stories/components-scroll-view.md): Change the viewport and scroll through rows.
+- [StickySidebar](https://ffcrate.github.io/agents/0.9.0/stories/components-sticky-sidebar.md): Keep filters visible beside a long list.
+- [FlashList](https://ffcrate.github.io/agents/0.9.0/stories/components-flash-list.md): Change the size of a virtualized list.
+- [VirtualRows](https://ffcrate.github.io/agents/0.9.0/stories/components-virtual-rows.md): Change the number of virtualized custom rows.
+- [Table](https://ffcrate.github.io/agents/0.9.0/stories/components-table.md): Change the data size and use a sortable column.
+- [Text](https://ffcrate.github.io/agents/0.9.0/stories/components-text.md): Edit text, weight and size.
+- [Image](https://ffcrate.github.io/agents/0.9.0/stories/components-image.md): Compare image fitting and viewport height.
+- [Icon](https://ffcrate.github.io/agents/0.9.0/stories/components-icon.md): Choose a typed glyph, size and color role.
+- [Rich document editor](https://ffcrate.github.io/agents/0.9.0/stories/components-rich-editor.md): Edit an inline rich document and its field states.
+- [Markdown](https://ffcrate.github.io/agents/0.9.0/stories/components-markdown.md): Change Markdown and inspect the rich document.
+- [Popup](https://ffcrate.github.io/agents/0.9.0/stories/components-popup.md): Change placement and outside press delivery.
+- [Popover](https://ffcrate.github.io/agents/0.9.0/stories/components-popover.md): Change placement or open the surface.
+- [Dialog](https://ffcrate.github.io/agents/0.9.0/stories/components-dialog.md): Open a modal surface and change dismissal.
+- [Tooltip](https://ffcrate.github.io/agents/0.9.0/stories/components-tooltip.md): Edit text, delay and anchor placement.
+- [Portal](https://ffcrate.github.io/agents/0.9.0/stories/components-portal.md): Move an editor into a layer and back while editing.
+- [Bottom Sheet](https://ffcrate.github.io/agents/0.9.0/stories/components-bottom-sheet.md): Try detents, dragging, keyboard-safe input and dismissal.
+- [Backdrop blur](https://ffcrate.github.io/agents/0.9.0/stories/components-backdrop-blur.md): Change blur strength over an image.
+- [GestureDetector](https://ffcrate.github.io/agents/0.9.0/stories/components-gesture-detector.md): Try recognizers and inspect the last gesture.
+- [NavigationStack](https://ffcrate.github.io/agents/0.9.0/stories/components-navigation-stack.md): Open independent screens and restore their drafts.
+- [Slot](https://ffcrate.github.io/agents/0.9.0/stories/components-slot.md): Keep a layout mounted while replacing its child route.
+- [Link](https://ffcrate.github.io/agents/0.9.0/stories/components-link.md): Edit the label of a semantic navigation link.
+- [AppLink](https://ffcrate.github.io/agents/0.9.0/stories/components-app-link.md): Edit a link that activates an application route.
+- [ContextMenu](https://ffcrate.github.io/agents/0.9.0/stories/components-context-menu.md): Edit a menu item and open the menu from its target.
+- [TitleBar](https://ffcrate.github.io/agents/0.9.0/stories/components-title-bar.md): Try a custom window header in a simulated window.
+- [WindowButton](https://ffcrate.github.io/agents/0.9.0/stories/components-window-button.md): Preview window controls and window states.
+- [MenuBarExtra](https://ffcrate.github.io/agents/0.9.0/stories/components-menu-bar-extra.md): Show the contents of a status bar panel.
+- [Palette](https://ffcrate.github.io/agents/0.9.0/stories/components-palette.md): Choose a color role and compare it with adjacent tones.

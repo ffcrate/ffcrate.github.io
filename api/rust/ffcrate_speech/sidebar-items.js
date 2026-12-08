@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ModelState","Recognition"],"fn":["cancel_listening","check_model","finish_listening","install_model","listen","stop_speaking","transcribe","voices"],"struct":["Locale","Synthesis","Voice"]};

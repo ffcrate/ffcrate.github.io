@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["compile","compile_with_bitmap","flatten_svg_path","rasterize"],"struct":["Bitmap","Icon","Options","Pack"]};

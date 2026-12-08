@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["TargetError"],"fn":["changed_pixels"],"struct":["Difference","Harness","Snapshot"]};

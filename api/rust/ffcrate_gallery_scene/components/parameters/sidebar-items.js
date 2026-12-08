@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Kind"],"fn":["fields","parse_color","presets","specific"],"struct":["Parameter","Preset"]};

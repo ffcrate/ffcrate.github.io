@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["FormatError","Locale","Message","Plural","TextDirection"],"fn":["format_message","system_locale"],"struct":["Bundle","Catalog","Date"]};

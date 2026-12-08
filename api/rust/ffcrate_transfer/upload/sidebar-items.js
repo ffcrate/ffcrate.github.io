@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["BackgroundCommand","BackgroundProtocol","BackgroundStatus"],"struct":["BackgroundUpload","Upload","UploadClient","UploadProgress","UploadQueue"],"trait":["BackgroundTransport"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["BarcodeFormat","Capture","Facing"],"fn":["camera","live_photo","live_photo_with","scan_luma"],"mod":["animation","calls","codec","containers"],"struct":["Barcode","Camera","FileTransform","LivePhotoPair","Luma","Output","Source","ZipArchive"]};

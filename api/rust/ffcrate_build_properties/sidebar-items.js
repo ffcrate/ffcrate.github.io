@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Capability","Host","Requirement"],"fn":["missing","requirements"],"struct":["AppleVersion","BuildProperties"]};

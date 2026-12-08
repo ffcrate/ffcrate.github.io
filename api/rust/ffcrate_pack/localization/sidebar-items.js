@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Locale","Text","TextDirection"],"fn":["system_locale"]};

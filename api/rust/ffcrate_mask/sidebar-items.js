@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DAY_MONTH_YEAR","HOURS_MINUTES","HOURS_MINUTES_SECONDS","ISO_DATE"],"fn":["decimal"],"struct":["Edit","Masked","Pattern"]};

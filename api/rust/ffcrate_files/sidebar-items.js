@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Entry","OpenMode"],"struct":["Create","Directory","File","FileHandle","Info","Paths","TemporaryFile"]};

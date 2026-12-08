@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Control","Playback","Recording"],"fn":["record"],"struct":["MediaMetadata","Output","PlaybackOptions","PlayerStatus","Source"],"type":["Player"]};

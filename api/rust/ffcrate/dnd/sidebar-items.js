@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ItemPlacement","Layout","Mode","ReorderError"],"struct":["DropAnimation","PickupAnimation","Reorder","Sortable","Transfer"]};

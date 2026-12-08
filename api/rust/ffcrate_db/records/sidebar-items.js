@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["Collection","Cursor","Page","Query","Record","Store"]};
